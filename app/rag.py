@@ -50,13 +50,16 @@ def generate_grounded_answer(
     evidence_context = build_evidence_context(results)
 
     with OpenAI(
-        api_key=settings.gemini_api_key.get_secret_value(),
-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        api_key=settings.require_api_key(),
+        base_url=settings.llm_base_url,
         timeout=30.0,
         max_retries=2,
     ) as client:
         completion = client.beta.chat.completions.parse(
-            model="gemini-3.1-flash-lite",
+            model=settings.llm_model,
+            temperature=settings.temperature,
+            top_p=settings.top_p,
+            max_tokens=settings.max_tokens,
             messages=[
                 {"role": "system", "content": RAG_SYSTEM_PROMPT},
                 {

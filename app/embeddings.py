@@ -3,8 +3,6 @@ from openai import OpenAI
 from app.config import Settings
 
 
-EMBEDDING_MODEL = "gemini-embedding-2"
-
 
 def generate_embeddings(texts: list[str]) -> list[list[float]]:
     if not texts:
@@ -17,15 +15,15 @@ def generate_embeddings(texts: list[str]) -> list[list[float]]:
     embeddings: list[list[float]] = []
 
     with OpenAI(
-        api_key=settings.gemini_api_key.get_secret_value(),
-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        api_key=settings.require_api_key(),
+        base_url=settings.llm_base_url,
         timeout=30.0,
         max_retries=2,
     ) as client:
         for text in texts:
             #Crear embeddings para cada texto
             response = client.embeddings.create(
-                model=EMBEDDING_MODEL,
+                model=settings.embedding_model,
                 input=text,
             )
 

@@ -28,14 +28,17 @@ def generate_response(message: str) -> str:
     settings = Settings()
 
     with OpenAI(
-        api_key=settings.gemini_api_key.get_secret_value(),
-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        api_key=settings.require_api_key(),
+        base_url=settings.llm_base_url,
         timeout=30.0,
         max_retries=2,
     ) as client:
         #Llamada al modelo
         completion = client.chat.completions.create(
-            model="gemini-3.1-flash-lite",
+            model=settings.llm_model,
+            temperature=settings.temperature,
+            top_p=settings.top_p,
+            max_tokens=settings.max_tokens,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": message},
@@ -83,13 +86,16 @@ def extract_equipment_request(
     ]
 
     with OpenAI(
-        api_key=settings.gemini_api_key.get_secret_value(),
-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        api_key=settings.require_api_key(),
+        base_url=settings.llm_base_url,
         timeout=30.0,
         max_retries=2,
     ) as client:
         completion = client.beta.chat.completions.parse(
-            model="gemini-3.1-flash-lite",
+            model=settings.llm_model,
+            temperature=settings.temperature,
+            top_p=settings.top_p,
+            max_tokens=settings.max_tokens,
             messages= messages,
             response_format=EquipmentRequest,
         )

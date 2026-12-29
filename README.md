@@ -1,18 +1,64 @@
 # Entrega Final LLMs
 
-Asistente turístico de Tenerife basado en una guía PDF, con RAG, conversación multiturno y consulta meteorológica.
+Proyecto en desarrollo para construir un asistente turístico de Tenerife con RAG sobre una guía PDF, conversación multiturno y consulta meteorológica.
 
-## Estado inicial
+## Estado actual
 
-Copia independiente del proyecto de clase `Copiloto_Pontia_API`. El código todavía conserva el caso de solicitudes de equipos; se adaptará por fases. No se han copiado credenciales, entorno virtual, historial Git ni el notebook de pruebas, que podría contener salidas sensibles.
+La aplicación dispone de una API FastAPI, conexión configurable con Gemini, procesamiento de PDF por páginas, generación de embeddings y módulos de recuperación y respuesta con fuentes. La guía está disponible en `data/TENERIFE.pdf`.
 
-La documentación original se conserva en `docs/README_proyecto_original.md` como referencia histórica; sus resultados no validan este proyecto.
+La comprobación de disponibilidad está disponible en `GET /health`. El RAG turístico aún no está integrado en la API. También están pendientes el índice vectorial persistente, el chat turístico, la consulta meteorológica y el streaming.
 
-## Preparación
+## Requisitos
 
-1. Instalar las dependencias con `uv sync`.
-2. Crear `.env` a partir de `.env.example` y configurar `GEMINI_API_KEY`.
-3. Arrancar con `uv run uvicorn app.main:app --reload`.
-4. Abrir Swagger en http://127.0.0.1:8000/docs.
+- Python 3.11 o 3.12.
+- `uv` para instalar dependencias y ejecutar el proyecto.
+- Una clave de Gemini con acceso a los modelos configurados, para las operaciones que llaman al proveedor.
 
-Estas instrucciones se verificarán durante la adaptación. Las pruebas de integración consumen cuota y requieren activación explícita.
+## Instalación y configuración
+
+Ejecutar los comandos desde la carpeta `entrega-final-llms`.
+
+```bash
+uv sync --locked
+```
+
+Si todavía no existe `.env`, crearlo a partir de la plantilla:
+
+```bash
+cp -n .env.example .env
+```
+
+Editar `.env` y completar `GEMINI_API_KEY`. La plantilla también incluye los modelos, los parámetros de generación y la configuración de fragmentación y recuperación. Los valores predeterminados están definidos en `app/config.py`.
+
+No subir `.env` al repositorio ni compartir la clave. La disponibilidad de los modelos configurados todavía no se ha verificado mediante llamadas al proveedor.
+
+## Ejecución
+
+```bash
+uv run uvicorn app.main:app --reload
+```
+
+- Documentación interactiva de la API: [Swagger](http://127.0.0.1:8000/docs).
+- Comprobación de disponibilidad: [Health](http://127.0.0.1:8000/health), que devuelve `{"status":"ok"}`.
+
+La API puede arrancar sin clave. Los endpoints que llaman a Gemini necesitan una clave válida y acceso al proveedor; las llamadas pueden consumir cuota. Actualmente los errores del proveedor no tienen un tratamiento específico en la API.
+
+## Pruebas
+
+Comprobar la configuración y el procesamiento de la guía de Tenerife sin llamadas al proveedor:
+
+```bash
+uv run python -m pytest tests/test_config.py tests/test_tenerife_documents.py -q
+```
+
+La evaluación del asistente turístico completo está pendiente de su integración.
+
+## Estructura
+
+- `app/`: API, configuración, conversación y módulos de LLM y recuperación.
+- `data/TENERIFE.pdf`: guía turística de la entrega.
+- `tests/test_config.py`: pruebas de configuración.
+- `tests/test_tenerife_documents.py`: pruebas de procesamiento de la guía.
+- `.env.example`: plantilla de configuración sin credenciales.
+
+Las decisiones técnicas, las comparaciones de alternativas y los resultados de evaluación se recogerán en el informe final.
