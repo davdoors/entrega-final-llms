@@ -5,12 +5,12 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 
-class ConversationMessage(BaseModel):
+class ConversationMessage(BaseModel, frozen=True):
     """
     Un mensaje anterior y quién lo escribió.
     """
     role: Literal["user", "assistant"]
-    content: str = Field(min_length=1, max_length=4000)
+    content: str = Field(min_length=1)
 
 
 class RagRequest(BaseModel):

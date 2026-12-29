@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     temperature: float = Field(default=0.2, ge=0, le=2)
     top_p: float = Field(default=1.0, gt=0, le=1)
     max_tokens: int = Field(default=1500, gt=0)
+    history_max_tokens: int = Field(default=2000, gt=0)
     document_path: Path = PROJECT_ROOT / "data" / "TENERIFE.pdf"
     index_path: Path = PROJECT_ROOT / "storage" / "index.sqlite3"
     chunk_size: int = Field(default=1000, gt=0)

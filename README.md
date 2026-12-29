@@ -58,6 +58,29 @@ Errores: `422` entrada inválida; `503` configuración, documento/índice no dis
 conexión o cuota; `502` rechazo o respuesta inválida del proveedor; `504` tiempo agotado.
 Tras cambiar documento o parámetros del índice, reconstruirlo antes de consultar.
 
+### Conversaciones
+
+Crea una conversación y sustituye `UUID` por el `conversation_id` devuelto. Repite el
+segundo comando con cada pregunta. El último borra el historial y conserva el ID.
+
+```bash
+curl -X POST http://127.0.0.1:8000/conversations
+curl -X POST http://127.0.0.1:8000/conversations/UUID/messages \
+  -H 'Content-Type: application/json' -d '{"question":"Prefiero miradores. ¿Qué puedo ver en el Teide?"}'
+curl -X DELETE http://127.0.0.1:8000/conversations/UUID/messages
+```
+
+Las preguntas usan el mismo contrato que `/rag`. Los seguimientos añaden una llamada
+a Gemini. Usa un solo proceso. Al reiniciarlo se pierden los historiales y sus IDs
+(`404` si no existen, `422` si el formato es inválido).
+
+El historial usa hasta tres turnos y el 70 % de `HISTORY_MAX_TOKENS` (por defecto, 2.000).
+La primera vez, `tiktoken` necesita conexión para descargar el vocabulario. Para dejarlo en caché:
+
+```bash
+uv run python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
+```
+
 ## Pruebas
 
 ```bash

@@ -1,14 +1,18 @@
 """Punto de entrada de la API del asistente turístico de Tenerife."""
 
+from uuid import UUID
+
 from fastapi import Depends, FastAPI, HTTPException
 from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAIError
 
 from app.config import Settings
+from app.conversations import Conversation, conversation_store
 from app.index_store import IndexStoreError, load_index
 from app.prompts import TOURISM_SYSTEM_PROMPT
 from app.rag import answer_question
 from app.retrieval import VectorIndex
-from app.schemas import RagRequest, RagResponse
+from app.token_counter import TokenizerUnavailable
+from app.schemas import ConversationMessage, RagRequest, RagResponse
 
 app = FastAPI(title="Asistente turístico de Tenerife", version="0.1.0")
 
@@ -43,9 +47,16 @@ def ask_document(
     index: VectorIndex = Depends(get_index),
 ) -> RagResponse:
     """Responde una pregunta independiente usando el índice persistente y sus citas."""
+    return respond(request, settings, index, [])
+
+
+def respond(
+    request: RagRequest, settings: Settings, index: VectorIndex,
+    history: list[ConversationMessage],
+) -> RagResponse:
     try:
         return answer_question(
-            request.question, index, top_k=settings.top_k,
+            request.question, index, top_k=settings.top_k, history=history,
             assistant_instructions=TOURISM_SYSTEM_PROMPT, settings=settings,
         )
     except APITimeoutError:
@@ -58,3 +69,38 @@ def ask_document(
         raise HTTPException(502, "El proveedor rechazó la petición. Revisa acceso y modelos configurados.") from None
     except (ValueError, OpenAIError):
         raise HTTPException(502, "Respuesta del proveedor inválida: no se pudo validar el contenido o sus citas.") from None
+
+
+def get_conversation(conversation_id: UUID) -> Conversation:
+    try:
+        return conversation_store.get(conversation_id)
+    except KeyError:
+        raise HTTPException(404, "Conversación no encontrada.") from None
+
+
+@app.post("/conversations", status_code=201)
+def create_conversation() -> dict[str, UUID]:
+    return {"conversation_id": conversation_store.create()}
+
+
+@app.delete("/conversations/{conversation_id}/messages", status_code=204)
+def reset_conversation(conversation: Conversation = Depends(get_conversation)) -> None:
+    conversation.reset()
+
+
+@app.post("/conversations/{conversation_id}/messages")
+def ask_conversation(
+    request: RagRequest,
+    conversation: Conversation = Depends(get_conversation),
+    settings: Settings = Depends(get_settings),
+    index: VectorIndex = Depends(get_index),
+) -> RagResponse:
+    """Guarda el turno completo solo después de validar la respuesta."""
+    with conversation.lock:
+        try:
+            history = conversation.context(settings.history_max_tokens)
+        except TokenizerUnavailable:
+            raise HTTPException(503, "No se pudo cargar el vocabulario de tiktoken.") from None
+        response = respond(request, settings, index, history)
+        conversation.add_turn(request.question, response.answer)
+        return response

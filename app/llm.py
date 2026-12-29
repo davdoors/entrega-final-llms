@@ -9,10 +9,11 @@ DEFAULT_SYSTEM_PROMPT = "Responde con claridad y reconoce tus limitaciones."
 def generate_response(
     message: str,
     *,
+    settings: Settings | None = None,
     system_prompt: str = DEFAULT_SYSTEM_PROMPT,
 ) -> str:
     """Genera texto con instrucciones proporcionadas por la aplicación."""
-    settings = Settings()
+    settings = settings or Settings()
 
     with OpenAI(
         api_key=settings.require_api_key(),
