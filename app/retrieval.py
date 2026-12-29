@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from app.embeddings import generate_embeddings
@@ -11,24 +12,32 @@ class SearchResult:
     score: float
 
 
-class PolicyIndex:
+class VectorIndex:
+    """Índice de búsqueda semántica, independiente del tema del documento."""
     def __init__(
         self,
         chunks: list[PdfChunk],
         embeddings: list[list[float]],
+        *,
+        embedding_function: Callable[[list[str]], list[list[float]]] | None = None,
     ) -> None:
         if not chunks or len(chunks) != len(embeddings):
             raise ValueError("Each chunk must have exactly one embedding.")
 
+        self._embed = embedding_function or generate_embeddings
         self._chunks = chunks
         self._embeddings = embeddings
 
     @classmethod
-    def from_chunks(cls, chunks: list[PdfChunk]) -> "PolicyIndex":
-        embeddings = generate_embeddings(
-            [chunk.content for chunk in chunks]
-        )
-        return cls(chunks, embeddings)
+    def from_chunks(
+        cls,
+        chunks: list[PdfChunk],
+        *,
+        embedding_function: Callable[[list[str]], list[list[float]]] | None = None,
+    ) -> "VectorIndex":
+        embed = embedding_function or generate_embeddings
+        embeddings = embed([chunk.content for chunk in chunks])
+        return cls(chunks, embeddings, embedding_function=embed)
 
     def search(self, question: str, top_k: int = 3) -> list[SearchResult]:
         if not question.strip():
@@ -36,15 +45,13 @@ class PolicyIndex:
 
         if top_k < 1:
             raise ValueError("top_k must be positive.")
-        #Crear embedding de la pregunta
-        question_embedding = generate_embeddings([question])[0]
-        #Buscar los chunks más similares
+        question_embedding = self._embed([question])[0]
         results = [
             SearchResult(
                 chunk=chunk,
                 score=cosine_similarity(question_embedding, embedding),
             )
-            for chunk, embedding in zip(self._chunks, self._embeddings) #zip para combinar los chunks y los embeddings
+            for chunk, embedding in zip(self._chunks, self._embeddings)
         ]
 
         return sorted(

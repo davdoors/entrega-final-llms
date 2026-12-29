@@ -14,8 +14,8 @@ def test_list_available_models():
     settings = Settings()
 
     with OpenAI(
-        api_key=settings.gemini_api_key.get_secret_value(),
-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        api_key=settings.require_api_key(),
+        base_url=settings.llm_base_url,
         timeout=30.0,
         max_retries=0,
     ) as client:
@@ -42,27 +42,3 @@ def test_generate_response():
     assert response.strip()
 
     print("\nAssistant response:", response)
-
-@pytest.mark.skipif(
-    os.getenv("RUN_GEMINI_TESTS") != "1",
-    reason="Requires an explicit connection to Gemini.",
-)
-@pytest.mark.parametrize(
-    ("message", "expected"),
-    [
-        (
-            "Necesito tres monitores para EMEA",
-            {"product": "monitor", "quantity": 3, "region": "EMEA"},
-        ),
-        (
-            "Necesito monitores",
-            {"product": "monitor", "quantity": None, "region": None},
-        ),
-    ],
-)
-def test_extract_equipment_request(message, expected):
-    from app.llm import extract_equipment_request
-
-    result = extract_equipment_request(message)
-
-    assert result.model_dump() == expected

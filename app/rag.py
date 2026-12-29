@@ -1,9 +1,7 @@
-from app.retrieval import SearchResult
 from openai import OpenAI
 
 from app.config import Settings
-from app.schemas import RagAnswer
-from app.retrieval import PolicyIndex, SearchResult
+from app.retrieval import VectorIndex, SearchResult
 from app.schemas import RagAnswer, RagResponse, RagSource
 
 
@@ -30,14 +28,16 @@ If the evidence does not fully support an answer, explain what is missing
 and set evidence_sufficient to false.
 
 Cite only the chunk identifiers that support your answer.
-Never invent identifiers, company rules, prices, or stock availability.
-Examples in the evidence are hypothetical, not live business data.
+Never invent identifiers or facts absent from the evidence.
+Documentary evidence does not establish current conditions.
 """
 
 
 def generate_grounded_answer(
     question: str,
     results: list[SearchResult],
+    *,
+    assistant_instructions: str = "",
 ) -> RagAnswer:
     if not results:
         return RagAnswer(
@@ -61,7 +61,7 @@ def generate_grounded_answer(
             top_p=settings.top_p,
             max_tokens=settings.max_tokens,
             messages=[
-                {"role": "system", "content": RAG_SYSTEM_PROMPT},
+                {"role": "system", "content": RAG_SYSTEM_PROMPT + "\n" + assistant_instructions},
                 {
                     "role": "user",
                     "content": (
@@ -93,21 +93,17 @@ def generate_grounded_answer(
 
     return answer
 
-def answer_policy_question(
+def answer_question(
     question: str,
-    index: PolicyIndex,
+    index: VectorIndex,
     top_k: int = 3,
-) -> RagAnswer:
-    results = index.search(question, top_k=top_k)
-    return generate_grounded_answer(question, results)
-
-def ask_policy_question(
-    question: str,
-    index: PolicyIndex,
-    top_k: int = 3,
+    *,
+    assistant_instructions: str = "",
 ) -> RagResponse:
     results = index.search(question, top_k=top_k)
-    answer = generate_grounded_answer(question, results)
+    answer = generate_grounded_answer(
+        question, results, assistant_instructions=assistant_instructions,
+    )
 
     sources = [
         RagSource(

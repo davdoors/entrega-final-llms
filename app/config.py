@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     temperature: float = Field(default=0.2, ge=0, le=2)
     top_p: float = Field(default=1.0, gt=0, le=1)
     max_tokens: int = Field(default=1500, gt=0)
-    guide_path: Path = PROJECT_ROOT / "data" / "TENERIFE.pdf"
+    document_path: Path = PROJECT_ROOT / "data" / "TENERIFE.pdf"
     chunk_size: int = Field(default=1000, gt=0)
     chunk_overlap: int = Field(default=150, ge=0)
     top_k: int = Field(default=4, gt=0)
@@ -34,8 +34,8 @@ class Settings(BaseSettings):
         """El solapamiento debe ser menor que el fragmento."""
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("CHUNK_OVERLAP debe ser menor que CHUNK_SIZE.")
-        if not self.guide_path.is_absolute():
-            self.guide_path = PROJECT_ROOT / self.guide_path
+        if not self.document_path.is_absolute():
+            self.document_path = PROJECT_ROOT / self.document_path
         return self
 
     def require_api_key(self) -> str:

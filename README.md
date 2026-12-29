@@ -41,21 +41,23 @@ uv run uvicorn app.main:app --reload
 - Documentación interactiva de la API: [Swagger](http://127.0.0.1:8000/docs).
 - Comprobación de disponibilidad: [Health](http://127.0.0.1:8000/health), que devuelve `{"status":"ok"}`.
 
-La API puede arrancar sin clave. Los endpoints que llaman a Gemini necesitan una clave válida y acceso al proveedor; las llamadas pueden consumir cuota. Actualmente los errores del proveedor no tienen un tratamiento específico en la API.
+La API puede arrancar sin clave. Actualmente solo se expone `/health`; los endpoints del caso de estudio anterior se han retirado. Las funciones internas que llaman a Gemini necesitan una clave válida y acceso al proveedor y pueden consumir cuota.
 
 ## Pruebas
 
 Comprobar la configuración y el procesamiento de la guía de Tenerife sin llamadas al proveedor:
 
 ```bash
-uv run python -m pytest tests/test_config.py tests/test_tenerife_documents.py -q
+uv run python -m pytest -q
 ```
 
-La evaluación del asistente turístico completo está pendiente de su integración.
+Las pruebas de integración con Gemini están desactivadas por defecto. Se habilitan con `RUN_GEMINI_TESTS=1` y consumen cuota. La evaluación del asistente turístico completo está pendiente de su integración.
 
 ## Estructura
 
 - `app/`: API, configuración, conversación y módulos de LLM y recuperación.
+- `app/prompts.py`: instrucciones específicas del asistente turístico.
+- `DOCUMENT_PATH`: ruta configurable del documento; por defecto, `data/TENERIFE.pdf`.
 - `data/TENERIFE.pdf`: guía turística de la entrega.
 - `tests/test_config.py`: pruebas de configuración.
 - `tests/test_tenerife_documents.py`: pruebas de procesamiento de la guía.

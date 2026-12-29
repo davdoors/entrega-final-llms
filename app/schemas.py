@@ -1,22 +1,9 @@
-from pydantic import BaseModel, Field
+"""Contratos de conversación y respuestas respaldadas por documentos."""
+
 from typing import Literal
-from uuid import UUID
 
+from pydantic import BaseModel, Field
 
-class EquipmentRequest(BaseModel):
-    product: str | None = Field(
-        default=None,
-        description="Equipment requested by the user, in singular form.",
-    )
-    quantity: int | None = Field(
-        default=None,
-        gt=0,
-        description="Number of units explicitly requested by the user.",
-    )
-    region: str | None = Field(
-        default=None,
-        description="Company region explicitly mentioned by the user.",
-    )
 
 class ConversationMessage(BaseModel):
     """
@@ -25,20 +12,6 @@ class ConversationMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str = Field(min_length=1, max_length=4000)
 
-
-class InterpretationRequest(BaseModel):
-    """
-    El mensaje actual y su ID de conversación.
-    """
-    message: str = Field(min_length=1, max_length=4000)
-    conversation_id: UUID | None = None
-
-class InterpretationResponse(BaseModel):
-    """
-    La respuesta a la solicitud de interpretación.
-    """
-    conversation_id: UUID
-    request: EquipmentRequest
 
 class RagRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)

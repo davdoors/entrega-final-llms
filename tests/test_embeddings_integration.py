@@ -14,8 +14,8 @@ pytestmark = pytest.mark.skipif(
 
 def test_generate_embeddings():
     texts = [
-        "Department head approval is required above 500 EUR.",
-        "¿Quién debe aprobar una solicitud de 600 euros?",
+        "El Teide es un volcán situado en Tenerife.",
+        "¿En qué isla está el volcán Teide?",
     ]
 
     embeddings = generate_embeddings(texts)
@@ -45,9 +45,9 @@ def test_related_text_has_higher_similarity():
 
     question, related, unrelated = generate_embeddings(
         [
-            "¿Quién debe aprobar una solicitud de 600 euros?",
-            "Department head approval is required above 500 EUR.",
-            "Bananas grow in warm tropical climates.",
+            "¿En qué isla está el volcán Teide?",
+            "El Teide es un volcán situado en Tenerife.",
+            "Una impresora transforma documentos digitales en copias en papel.",
         ]
     )
 
