@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     top_p: float = Field(default=1.0, gt=0, le=1)
     max_tokens: int = Field(default=1500, gt=0)
     document_path: Path = PROJECT_ROOT / "data" / "TENERIFE.pdf"
+    index_path: Path = PROJECT_ROOT / "storage" / "index.sqlite3"
     chunk_size: int = Field(default=1000, gt=0)
     chunk_overlap: int = Field(default=150, ge=0)
     top_k: int = Field(default=4, gt=0)
@@ -36,6 +37,8 @@ class Settings(BaseSettings):
             raise ValueError("CHUNK_OVERLAP debe ser menor que CHUNK_SIZE.")
         if not self.document_path.is_absolute():
             self.document_path = PROJECT_ROOT / self.document_path
+        if not self.index_path.is_absolute():
+            self.index_path = PROJECT_ROOT / self.index_path
         return self
 
     def require_api_key(self) -> str:

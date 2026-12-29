@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from dataclasses import dataclass
+from math import isfinite
 
 from app.embeddings import generate_embeddings
 from app.pdf_documents import PdfChunk
@@ -23,6 +24,15 @@ class VectorIndex:
     ) -> None:
         if not chunks or len(chunks) != len(embeddings):
             raise ValueError("Each chunk must have exactly one embedding.")
+
+        dimension = len(embeddings[0])
+        if not dimension or any(
+            len(vector) != dimension
+            or any(not isfinite(value) for value in vector)
+            or not any(vector)
+            for vector in embeddings
+        ):
+            raise ValueError("Embeddings must be finite, non-zero and have equal dimensions.")
 
         self._embed = embedding_function or generate_embeddings
         self._chunks = chunks

@@ -4,14 +4,14 @@ from app.config import Settings
 
 
 
-def generate_embeddings(texts: list[str]) -> list[list[float]]:
+def generate_embeddings(texts: list[str], *, settings: Settings | None = None) -> list[list[float]]:
     if not texts:
         return []
 
     if any(not text.strip() for text in texts):
         raise ValueError("Embedding inputs must not be blank.")
 
-    settings = Settings()
+    settings = settings or Settings()
     embeddings: list[list[float]] = []
 
     with OpenAI(
