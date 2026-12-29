@@ -1,11 +1,60 @@
 """Punto de entrada de la API del asistente turístico de Tenerife."""
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, HTTPException
+from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAIError
+
+from app.config import Settings
+from app.index_store import IndexStoreError, load_index
+from app.prompts import TOURISM_SYSTEM_PROMPT
+from app.rag import answer_question
+from app.retrieval import VectorIndex
+from app.schemas import RagRequest, RagResponse
 
 app = FastAPI(title="Asistente turístico de Tenerife", version="0.1.0")
+
+
+def get_settings() -> Settings:
+    try:
+        settings = Settings()
+        settings.require_api_key()
+        return settings
+    except ValueError:
+        raise HTTPException(503, "Configuración inválida. Revisa los parámetros y GEMINI_API_KEY.") from None
+
+
+def get_index(settings: Settings = Depends(get_settings)) -> VectorIndex:
+    # Carga local: nunca construye ni reconstruye embeddings documentales.
+    try:
+        return load_index(settings)
+    except (IndexStoreError, FileNotFoundError):
+        raise HTTPException(503, "Documento o índice no disponible o incompatible. Revisa DOCUMENT_PATH y ejecuta python -m app.index_cli build (o build --rebuild).") from None
 
 
 @app.get("/health")
 def check_health() -> dict[str, str]:
     """Comprueba que la API está disponible sin llamar al proveedor."""
     return {"status": "ok"}
+
+
+@app.post("/rag", response_model=RagResponse)
+def ask_document(
+    request: RagRequest,
+    settings: Settings = Depends(get_settings),
+    index: VectorIndex = Depends(get_index),
+) -> RagResponse:
+    """Responde una pregunta independiente usando el índice persistente y sus citas."""
+    try:
+        return answer_question(
+            request.question, index, top_k=settings.top_k,
+            assistant_instructions=TOURISM_SYSTEM_PROMPT, settings=settings,
+        )
+    except APITimeoutError:
+        raise HTTPException(504, "El proveedor ha tardado demasiado. Inténtalo de nuevo.") from None
+    except APIConnectionError:
+        raise HTTPException(503, "No se puede conectar con el proveedor. Inténtalo de nuevo.") from None
+    except APIStatusError as exc:
+        if exc.status_code == 429:
+            raise HTTPException(503, "Cuota o límite del proveedor alcanzado. Inténtalo más tarde.") from None
+        raise HTTPException(502, "El proveedor rechazó la petición. Revisa acceso y modelos configurados.") from None
+    except (ValueError, OpenAIError):
+        raise HTTPException(502, "Respuesta del proveedor inválida: no se pudo validar el contenido o sus citas.") from None

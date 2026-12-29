@@ -1,7 +1,7 @@
 # Entrega Final LLMs
 
 Asistente turístico de Tenerife con RAG sobre `data/TENERIFE.pdf`.
-Actualmente permite indexar y consultar la guía desde la terminal; la API solo expone `/health`.
+Permite indexar la guía, buscar fragmentos y obtener respuestas con fuentes mediante la API.
 
 ## Instalación
 
@@ -41,7 +41,22 @@ uv run uvicorn app.main:app --reload
 ```
 
 [Swagger](http://127.0.0.1:8000/docs) · [Health](http://127.0.0.1:8000/health).
-La API puede arrancar sin clave; la integración RAG y el chat están pendientes.
+La API puede arrancar sin clave; `/rag` requiere clave e índice compatible.
+
+```bash
+curl -X POST http://127.0.0.1:8000/rag \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"¿Qué puedo visitar en el Teide?"}'
+```
+
+`POST /rag` recibe `question` (1–4000 caracteres, no vacía) y devuelve `answer`,
+`evidence_sufficient` y `sources` con `chunk_id`, `source` y `page` (desde 1).
+Los identificadores corresponden a los fragmentos de esa respuesta. Si falta evidencia,
+lo indica en la respuesta. Cada petición es independiente y utiliza `TOP_K` fragmentos.
+
+Errores: `422` entrada inválida; `503` configuración, documento/índice no disponible,
+conexión o cuota; `502` rechazo o respuesta inválida del proveedor; `504` tiempo agotado.
+Tras cambiar documento o parámetros del índice, reconstruirlo antes de consultar.
 
 ## Pruebas
 

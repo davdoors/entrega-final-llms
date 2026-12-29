@@ -38,6 +38,7 @@ def generate_grounded_answer(
     results: list[SearchResult],
     *,
     assistant_instructions: str = "",
+    settings: Settings | None = None,
 ) -> RagAnswer:
     if not results:
         return RagAnswer(
@@ -46,7 +47,7 @@ def generate_grounded_answer(
             cited_chunk_ids=[],
         )
 
-    settings = Settings()
+    settings = settings or Settings()
     evidence_context = build_evidence_context(results)
 
     with OpenAI(
@@ -99,10 +100,11 @@ def answer_question(
     top_k: int = 3,
     *,
     assistant_instructions: str = "",
+    settings: Settings | None = None,
 ) -> RagResponse:
     results = index.search(question, top_k=top_k)
     answer = generate_grounded_answer(
-        question, results, assistant_instructions=assistant_instructions,
+        question, results, assistant_instructions=assistant_instructions, settings=settings,
     )
 
     sources = [
