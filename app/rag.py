@@ -2,6 +2,7 @@ from collections.abc import Sequence
 
 from openai import OpenAI
 
+from app.tools import Tool, request_tools
 from app.config import Settings
 from app.llm import generate_response
 from app.retrieval import VectorIndex, SearchResult
@@ -45,6 +46,7 @@ def generate_grounded_answer(
     *,
     history: Sequence[ConversationMessage] = (),
     assistant_instructions: str = "",
+    tool: Tool | None = None,
     settings: Settings | None = None,
 ) -> RagAnswer:
     if not results:
@@ -63,22 +65,21 @@ def generate_grounded_answer(
         timeout=30.0,
         max_retries=2,
     ) as client:
+        instructions = RAG_SYSTEM_PROMPT + "\n" + assistant_instructions
+        if tool:
+            instructions += "\nCurrent tool results also count as evidence. Never cite them as chunks."
+        messages = [
+            {"role": "system", "content": instructions},
+            *(message.model_dump() for message in history),
+            {"role": "user", "content": f"QUESTION:\n{question}\n\nEVIDENCE:\n{evidence_context}"},
+        ]
+        outputs = request_tools(client, settings, messages, tool) if tool else []
         completion = client.beta.chat.completions.parse(
             model=settings.llm_model,
             temperature=settings.temperature,
             top_p=settings.top_p,
             max_tokens=settings.max_tokens,
-            messages=[
-                {"role": "system", "content": RAG_SYSTEM_PROMPT + "\n" + assistant_instructions},
-                *(message.model_dump() for message in history),
-                {
-                    "role": "user",
-                    "content": (
-                        f"QUESTION:\n{question}\n\n"
-                        f"EVIDENCE:\n{evidence_context}"
-                    ),
-                },
-            ],
+            messages=messages,
             response_format=RagAnswer,
         )
 
@@ -97,7 +98,9 @@ def generate_grounded_answer(
     if not set(answer.cited_chunk_ids).issubset(valid_ids):
         raise ValueError("The answer cites unknown evidence chunks.")
 
-    if answer.evidence_sufficient and not answer.cited_chunk_ids:
+    if any("error" in output for output in outputs):
+        answer.evidence_sufficient = False
+    if answer.evidence_sufficient and not answer.cited_chunk_ids and not outputs:
         raise ValueError("A supported answer must cite evidence.")
 
     return answer
@@ -119,6 +122,7 @@ def answer_question(
     *,
     history: Sequence[ConversationMessage] = (),
     assistant_instructions: str = "",
+    tool: Tool | None = None,
     settings: Settings | None = None,
 ) -> RagResponse:
     query = question
@@ -131,7 +135,7 @@ def answer_question(
         )
     results = index.search(query, top_k=top_k)
     answer = generate_grounded_answer(
-        question, results, history=history, assistant_instructions=assistant_instructions, settings=settings,
+        question, results, history=history, tool=tool, assistant_instructions=assistant_instructions, settings=settings,
     )
 
     sources = [

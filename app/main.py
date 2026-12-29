@@ -8,7 +8,8 @@ from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAIEr
 from app.config import Settings
 from app.conversations import Conversation, conversation_store
 from app.index_store import IndexStoreError, load_index
-from app.prompts import TOURISM_SYSTEM_PROMPT
+from app.prompts import TOURISM_SYSTEM_PROMPT, WEATHER_PROMPT
+from app.weather import weather_tool
 from app.rag import answer_question
 from app.retrieval import VectorIndex
 from app.token_counter import TokenizerUnavailable
@@ -52,12 +53,13 @@ def ask_document(
 
 def respond(
     request: RagRequest, settings: Settings, index: VectorIndex,
-    history: list[ConversationMessage],
+    history: list[ConversationMessage], *, conversational: bool = False,
 ) -> RagResponse:
     try:
         return answer_question(
             request.question, index, top_k=settings.top_k, history=history,
-            assistant_instructions=TOURISM_SYSTEM_PROMPT, settings=settings,
+            assistant_instructions=TOURISM_SYSTEM_PROMPT + (WEATHER_PROMPT if conversational else ""),
+            tool=weather_tool() if conversational else None, settings=settings,
         )
     except APITimeoutError:
         raise HTTPException(504, "El proveedor ha tardado demasiado. Inténtalo de nuevo.") from None
@@ -101,6 +103,6 @@ def ask_conversation(
             history = conversation.context(settings.history_max_tokens)
         except TokenizerUnavailable:
             raise HTTPException(503, "No se pudo cargar el vocabulario de tiktoken.") from None
-        response = respond(request, settings, index, history)
+        response = respond(request, settings, index, history, conversational=True)
         conversation.add_turn(request.question, response.answer)
         return response

@@ -70,8 +70,18 @@ curl -X POST http://127.0.0.1:8000/conversations/UUID/messages \
 curl -X DELETE http://127.0.0.1:8000/conversations/UUID/messages
 ```
 
-Las preguntas usan el mismo contrato que `/rag`. Los seguimientos añaden una llamada
-a Gemini. Usa un solo proceso. Al reiniciarlo se pierden los historiales y sus IDs
+Las conversaciones mantienen el contrato de `/rag` y añaden una llamada a Gemini
+para decidir si consultar el tiempo. Los seguimientos añaden otra para reformular la pregunta.
+
+Prueba «¿Qué tiempo hará mañana en La Laguna?» y después «¿Y en Adeje?».
+[Open-Meteo](https://open-meteo.com/) no requiere otra clave para uso no comercial.
+La aplicación admite hasta tres combinaciones de lugar y día por turno, desde hoy
+hasta dentro de 15 días (hora canaria). Para una semana, elige hasta tres días por mensaje.
+El [catálogo local](data/locations.json) incluye 119 lugares. Prueba «¿Qué tiempo hará
+en la playa de Benijo mañana?». Para el Teide, distingue entre cumbre, parque y teleférico.
+Si editas el catálogo, reinicia la aplicación. Las páginas de `sources` corresponden a la guía.
+
+Usa un solo proceso. Al reiniciarlo se pierden los historiales y sus IDs
 (`404` si no existen, `422` si el formato es inválido).
 
 El historial usa hasta tres turnos y el 70 % de `HISTORY_MAX_TOKENS` (por defecto, 2.000).
@@ -87,7 +97,7 @@ uv run python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
 uv run python -m pytest -q
 ```
 
-Las pruebas locales no llaman al proveedor. Para incluir las de Gemini (consumen cuota):
+Las pruebas locales no llaman al proveedor. Para incluir las de Gemini y Open-Meteo (consumen cuota):
 
 ```bash
 RUN_GEMINI_TESTS=1 uv run python -m pytest -q

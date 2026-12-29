@@ -211,3 +211,39 @@ def test_tokenizer_unavailable_preserves_history(client, monkeypatch):
     response = client.post(f"/conversations/{uid}/messages", json={"question": "¿Y allí?"})
     assert response.status_code == 503
     assert len(conversation.history) == 2
+
+
+@pytest.mark.parametrize("output,ids,status,sufficient", [
+    ({"source": "Open-Meteo", "max_c": 20}, [], 200, True),
+    ({"source": "Open-Meteo", "max_c": 20}, [1], 200, True),
+    ({"source": "Open-Meteo", "max_c": 20}, [99], 502, False),
+    ({"error": "Sin previsión"}, [], 200, False),
+])
+def test_conversation_tool_evidence(client, monkeypatch, output, ids, status, sufficient):
+    import json
+    from unittest.mock import MagicMock
+    from openai.types.chat import ChatCompletionMessage
+    from app import weather
+
+    sdk = MagicMock()
+    monkeypatch.setattr(rag, "OpenAI", lambda **kwargs: sdk)
+    monkeypatch.setattr(weather, "get_weather", lambda args: output)
+    model = sdk.__enter__.return_value
+    decision = ChatCompletionMessage(role="assistant", tool_calls=[{
+        "id": "abc", "type": "function",
+        "function": {"name": "get_weather", "arguments": "{}"},
+    }])
+    model.chat.completions.create.return_value.choices[0].message = decision
+    parse = model.beta.chat.completions.parse
+    parse.return_value.choices[0].message = SimpleNamespace(
+        refusal=None, parsed=RagAnswer(answer="Respuesta", evidence_sufficient=True, cited_chunk_ids=ids)
+    )
+    uid = client.post("/conversations").json()["conversation_id"]
+    response = client.post(f"/conversations/{uid}/messages", json={"question": "¿Qué tiempo hará?"})
+    assert response.status_code == status
+    message = parse.call_args.kwargs["messages"][-1]
+    assert message["role"] == "tool" and message["tool_call_id"] == "abc"
+    assert json.loads(message["content"]) == output
+    if status == 200:
+        assert response.json()["evidence_sufficient"] is sufficient
+        assert [s["chunk_id"] for s in response.json()["sources"]] == ids

@@ -52,3 +52,41 @@ def test_real_conversation():
         assert "mirador" in ask(first, "¿Qué sitios me recomiendas allí según mi preferencia? Indica el tipo de lugar y el nombre del parque.")
         assert "laguna" in ask(first, "Cambio de planes, prefiero La Laguna. ¿Qué puedo ver en su casco histórico? Incluye el nombre de la ciudad.")
         assert "laguna" in ask(second, "¿En qué ciudad están esos lugares?")
+
+
+@pytest.mark.skipif(os.getenv("RUN_GEMINI_TESTS") != "1", reason="Requires Gemini and Open-Meteo.")
+def test_real_weather_conversation(monkeypatch):
+    from app import weather
+
+    execute = weather.get_weather
+    results = []
+
+    def record(arguments):
+        result = execute(arguments)
+        results.append(result)
+        return result
+
+    monkeypatch.setattr(weather, "get_weather", record)
+    with TestClient(app) as client:
+        uid = client.post("/conversations").json()["conversation_id"]
+        for question, place in [
+            ("¿Qué temperaturas y probabilidad de precipitación se prevén hoy en Puerto de la Cruz?", "Puerto de la Cruz"),
+            ("¿Y mañana allí?", "Puerto de la Cruz"),
+            ("¿Y en La Laguna pasado mañana?", "San Cristóbal de La Laguna"),
+            ("¿Qué tiempo hará en Adeje el 2 de marzo de 2030?", None),
+            ("¿Qué tiempo hará mañana en el pico del Teide?", "Pico del Teide"),
+            ("¿Qué tiempo hará mañana en Candelaria, Tenerife?", None),
+        ]:
+            results.clear()
+            response = client.post(f"/conversations/{uid}/messages", json={"question": question})
+            assert response.status_code == 200
+            body = response.json()
+            print(question, results, body, flush=True)
+            assert len(results) == 1
+            assert body["answer"].strip() and not body["sources"]
+            assert body["evidence_sufficient"] is bool(place)
+            if place:
+                assert results[0]["location"] == place and results[0]["source"] == "Open-Meteo"
+                assert "open-meteo" in body["answer"].lower()
+            else:
+                assert "error" in results[0]

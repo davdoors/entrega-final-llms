@@ -1,0 +1,1151 @@
+{
+  "attribution": "© OpenStreetMap contributors (ODbL) https://www.openstreetmap.org/copyright · GeoNames (CC BY 4.0) via Open-Meteo https://open-meteo.com/en/docs/geocoding-api",
+  "locations": {
+    "Santa Cruz de Tenerife": {
+      "latitude": 28.46824,
+      "longitude": -16.25462,
+      "source": "https://www.geonames.org/2511174",
+      "page": 1,
+      "aliases": [
+        "Santa Cruz"
+      ]
+    },
+    "Parque Marítimo César Manrique": {
+      "latitude": 28.454245,
+      "longitude": -16.2542702,
+      "source": "https://www.openstreetmap.org/relation/1216370",
+      "page": 1,
+      "aliases": [
+        "Parque Marítimo"
+      ]
+    },
+    "Aparcamiento del Parque Marítimo": {
+      "latitude": 28.4546783,
+      "longitude": -16.2553471,
+      "source": "https://www.openstreetmap.org/way/141817442",
+      "page": 1,
+      "aliases": [],
+      "reference": "Zona de aparcamiento junto al Parque Marítimo"
+    },
+    "Avenida Marítima": {
+      "latitude": 28.4634855,
+      "longitude": -16.248102,
+      "source": "https://www.openstreetmap.org/way/119871038",
+      "page": 1,
+      "aliases": [
+        "Avenida Marítima de Santa Cruz"
+      ]
+    },
+    "Plaza de España": {
+      "latitude": 28.4670657,
+      "longitude": -16.2471887,
+      "source": "https://www.openstreetmap.org/relation/8022259",
+      "page": 1,
+      "aliases": [
+        "Plaza España"
+      ]
+    },
+    "Auditorio de Tenerife": {
+      "latitude": 28.4560837,
+      "longitude": -16.2512983,
+      "source": "https://www.openstreetmap.org/way/38313227",
+      "page": 1,
+      "aliases": [
+        "Auditorio de Tenerife Adán Martín"
+      ]
+    },
+    "Calle del Castillo": {
+      "latitude": 28.4672708,
+      "longitude": -16.2522238,
+      "source": "https://www.openstreetmap.org/way/26790769",
+      "page": 1,
+      "aliases": [
+        "Calle Castillo"
+      ]
+    },
+    "Plaza Weyler": {
+      "latitude": 28.4677122,
+      "longitude": -16.2556854,
+      "source": "https://www.openstreetmap.org/relation/17222000",
+      "page": 1,
+      "aliases": [
+        "Plaza de Weyler"
+      ]
+    },
+    "Parque García Sanabria": {
+      "latitude": 28.4721774,
+      "longitude": -16.2540812,
+      "source": "https://www.openstreetmap.org/way/4611117",
+      "page": 1,
+      "aliases": []
+    },
+    "Plaza del Príncipe": {
+      "latitude": 28.4683274,
+      "longitude": -16.2503419,
+      "source": "https://www.openstreetmap.org/relation/9268201",
+      "page": 1,
+      "aliases": [
+        "Plaza del Príncipe de Asturias"
+      ]
+    },
+    "Playa de Las Teresitas": {
+      "latitude": 28.507964,
+      "longitude": -16.1843439,
+      "source": "https://www.openstreetmap.org/relation/14948590",
+      "page": 1,
+      "aliases": [
+        "Las Teresitas",
+        "Playa Las Teresitas"
+      ]
+    },
+    "San Cristóbal de La Laguna": {
+      "latitude": 28.4853,
+      "longitude": -16.32014,
+      "source": "https://www.geonames.org/2511401",
+      "page": 3,
+      "aliases": [
+        "La Laguna",
+        "Centro de La Laguna",
+        "Casco histórico de La Laguna"
+      ]
+    },
+    "Plaza de la Concepción": {
+      "latitude": 28.4903238,
+      "longitude": -16.3198205,
+      "source": "https://www.openstreetmap.org/way/785562545",
+      "page": 3,
+      "aliases": [
+        "Plaza de la Iglesia de la Concepción",
+        "Plaza de la Concepción de La Laguna"
+      ]
+    },
+    "Iglesia de la Concepción de La Laguna": {
+      "latitude": 28.4904301,
+      "longitude": -16.3203302,
+      "source": "https://www.openstreetmap.org/way/119181568",
+      "page": 3,
+      "aliases": [
+        "Iglesia de la Concepción en La Laguna",
+        "Iglesia de la Concepción (La Laguna)",
+        "Iglesia de la Concepción",
+        "Iglesia de Nuestra Señora de la Concepción"
+      ]
+    },
+    "Plaza del Adelantado": {
+      "latitude": 28.4875079,
+      "longitude": -16.3134878,
+      "source": "https://www.openstreetmap.org/relation/13097570",
+      "page": 4,
+      "aliases": []
+    },
+    "La Cueva de Casiano": {
+      "latitude": 28.4829213,
+      "longitude": -16.3170294,
+      "source": "https://www.openstreetmap.org/node/8772262522",
+      "page": 4,
+      "aliases": [
+        "Guachinche La Cueva de Casiano"
+      ]
+    },
+    "Parque Rural de Anaga": {
+      "latitude": 28.5417781,
+      "longitude": -16.239059,
+      "source": "https://www.openstreetmap.org/relation/2629741",
+      "page": 5,
+      "aliases": [
+        "Anaga",
+        "Macizo de Anaga"
+      ],
+      "reference": "Centro del área cartografiada, con diferencias de altitud dentro del parque"
+    },
+    "Playa de Benijo": {
+      "latitude": 28.5762479,
+      "longitude": -16.186087,
+      "source": "https://www.openstreetmap.org/relation/2108892",
+      "page": 5,
+      "aliases": [
+        "Playa Benijo"
+      ]
+    },
+    "Mirador de La Jardina": {
+      "latitude": 28.5239718,
+      "longitude": -16.2881825,
+      "source": "https://www.openstreetmap.org/way/195412261",
+      "page": 5,
+      "aliases": [
+        "Mirador de Jardina",
+        "La Jardina"
+      ]
+    },
+    "Mirador del Pico del Inglés": {
+      "latitude": 28.5325407,
+      "longitude": -16.2637886,
+      "source": "https://www.openstreetmap.org/way/496103294",
+      "page": 6,
+      "aliases": [
+        "Mirador Pico del Inglés",
+        "Mirador de Pico del Inglés",
+        "Pico del Inglés",
+        "Mirador de Pico de Inglés"
+      ]
+    },
+    "Benijo": {
+      "latitude": 28.5742183,
+      "longitude": -16.1879192,
+      "source": "https://www.openstreetmap.org/node/599052957",
+      "page": 8,
+      "aliases": []
+    },
+    "Aparcamiento de Benijo": {
+      "latitude": 28.5746405,
+      "longitude": -16.188746,
+      "source": "https://www.openstreetmap.org/node/6832918195",
+      "page": 8,
+      "aliases": [
+        "Aparcamiento de la playa de Benijo"
+      ],
+      "reference": "Zona de aparcamiento en Benijo"
+    },
+    "La Orotava": {
+      "latitude": 28.39076,
+      "longitude": -16.52309,
+      "source": "https://www.geonames.org/2515692",
+      "page": 8,
+      "aliases": [
+        "Casco histórico de La Orotava",
+        "Centro de La Orotava",
+        "Villa de La Orotava"
+      ]
+    },
+    "Plaza de Anita": {
+      "latitude": 28.390615,
+      "longitude": -16.5232845,
+      "source": "https://www.openstreetmap.org/relation/15006882",
+      "page": 9,
+      "aliases": [
+        "Plaza de la Constitución de La Orotava"
+      ]
+    },
+    "Liceo de Taoro": {
+      "latitude": 28.3900724,
+      "longitude": -16.52249,
+      "source": "https://www.openstreetmap.org/way/144331777",
+      "page": 9,
+      "aliases": []
+    },
+    "Jardines Victoria": {
+      "latitude": 28.3894152,
+      "longitude": -16.5230534,
+      "source": "https://www.openstreetmap.org/way/25092134",
+      "page": 9,
+      "aliases": [
+        "Jardínes Victoria",
+        "Jardines del Marquesado de la Quinta Roja"
+      ]
+    },
+    "Calle de la Carrera": {
+      "latitude": 28.3907583,
+      "longitude": -16.5234623,
+      "source": "https://www.openstreetmap.org/way/143992954",
+      "page": 9,
+      "aliases": [
+        "Calle Carrera del Escultor Estévez"
+      ]
+    },
+    "Ayuntamiento de La Orotava": {
+      "latitude": 28.3890928,
+      "longitude": -16.5246911,
+      "source": "https://www.openstreetmap.org/way/25092213",
+      "page": 9,
+      "aliases": []
+    },
+    "Iglesia de la Concepción de La Orotava": {
+      "latitude": 28.3899233,
+      "longitude": -16.5256107,
+      "source": "https://www.openstreetmap.org/way/144334088",
+      "page": 9,
+      "aliases": [
+        "Iglesia de la Concepción en La Orotava",
+        "Iglesia de la Concepción (La Orotava)",
+        "Iglesia de la Concepción",
+        "Iglesia de Nuestra Señora de la Concepción"
+      ]
+    },
+    "Casa Lercaro": {
+      "latitude": 28.3891817,
+      "longitude": -16.5260782,
+      "source": "https://www.openstreetmap.org/node/3878990944",
+      "page": 9,
+      "aliases": []
+    },
+    "Casa de los Balcones": {
+      "latitude": 28.3883302,
+      "longitude": -16.5257817,
+      "source": "https://www.openstreetmap.org/way/195835265",
+      "page": 9,
+      "aliases": []
+    },
+    "Molino de Chano": {
+      "latitude": 28.3891038,
+      "longitude": -16.5259474,
+      "source": "https://www.openstreetmap.org/way/25096106",
+      "page": 9,
+      "aliases": [],
+      "reference": "Calle Colegio, La Orotava",
+      "address_source": "https://laorotava.es/sites/default/files/Revista_RCO_2025_2.pdf#page=9"
+    },
+    "Pico del Teide": {
+      "latitude": 28.2726934,
+      "longitude": -16.6422736,
+      "source": "https://www.openstreetmap.org/node/6447099369",
+      "page": 9,
+      "aliases": [
+        "Teide",
+        "El Teide",
+        "Cumbre del Teide",
+        "Monte Teide"
+      ],
+      "reference": "Cumbre del Teide a 3715 m, no todo el parque",
+      "elevation": 3715
+    },
+    "Parque Nacional del Teide": {
+      "latitude": 28.2687534,
+      "longitude": -16.6063751,
+      "source": "https://www.openstreetmap.org/relation/10036333",
+      "page": 9,
+      "aliases": [
+        "Parque Nacional de El Teide"
+      ],
+      "reference": "Centro del área cartografiada del parque, no la cumbre"
+    },
+    "Playa del Bollullo": {
+      "latitude": 28.4186652,
+      "longitude": -16.5187957,
+      "source": "https://www.openstreetmap.org/way/1207797201",
+      "page": 9,
+      "aliases": [
+        "El Bollullo",
+        "Playa El Bollullo",
+        "Bollullo",
+        "Playa Bollullo"
+      ]
+    },
+    "Playa de Los Patos": {
+      "latitude": 28.4208494,
+      "longitude": -16.510127,
+      "source": "https://www.openstreetmap.org/way/36823925",
+      "page": 10,
+      "aliases": [
+        "Los Patos",
+        "Playa Los Patos"
+      ]
+    },
+    "Playa del Ancón": {
+      "latitude": 28.4242596,
+      "longitude": -16.5045725,
+      "source": "https://www.openstreetmap.org/way/51544220",
+      "page": 10,
+      "aliases": [
+        "El Ancón",
+        "Playa de El Ancón"
+      ]
+    },
+    "Puerto de la Cruz": {
+      "latitude": 28.41686,
+      "longitude": -16.55085,
+      "source": "https://www.geonames.org/2512196",
+      "page": 11,
+      "aliases": []
+    },
+    "Explanada del Muelle": {
+      "latitude": 28.4181881,
+      "longitude": -16.5539961,
+      "source": "https://www.openstreetmap.org/way/55346768",
+      "page": 11,
+      "aliases": [
+        "Muelle de Puerto de la Cruz",
+        "Muelle del Puerto de la Cruz",
+        "Explanada del Muelle de Puerto de la Cruz",
+        "Muelle",
+        "El Muelle"
+      ]
+    },
+    "Playa Martiánez": {
+      "latitude": 28.4183627,
+      "longitude": -16.5407414,
+      "source": "https://www.openstreetmap.org/way/1206382089",
+      "page": 11,
+      "aliases": [
+        "Playa de Martiánez"
+      ]
+    },
+    "Calle de Santo Domingo": {
+      "latitude": 28.4173721,
+      "longitude": -16.5491578,
+      "source": "https://www.openstreetmap.org/way/91017948",
+      "page": 11,
+      "aliases": [
+        "Calle Santo Domingo"
+      ]
+    },
+    "Paseo de San Telmo": {
+      "latitude": 28.4172546,
+      "longitude": -16.5471009,
+      "source": "https://www.openstreetmap.org/way/75076549",
+      "page": 11,
+      "aliases": [
+        "Calle de San Telmo",
+        "Calle San Telmo"
+      ]
+    },
+    "Avenida de Cristóbal Colón": {
+      "latitude": 28.4182572,
+      "longitude": -16.5438975,
+      "source": "https://www.openstreetmap.org/way/25059398",
+      "page": 11,
+      "aliases": [
+        "Avenida Cristóbal Colón"
+      ]
+    },
+    "Plaza de Europa": {
+      "latitude": 28.4181804,
+      "longitude": -16.5489241,
+      "source": "https://www.openstreetmap.org/way/83591467",
+      "page": 11,
+      "aliases": []
+    },
+    "Lago de Martiánez": {
+      "latitude": 28.4193639,
+      "longitude": -16.5434522,
+      "source": "https://www.openstreetmap.org/way/37599842",
+      "page": 11,
+      "aliases": [
+        "Lago Martiánez"
+      ]
+    },
+    "Calle Quintana": {
+      "latitude": 28.4169084,
+      "longitude": -16.5492043,
+      "source": "https://www.openstreetmap.org/way/25032776",
+      "page": 11,
+      "aliases": []
+    },
+    "Plaza del Charco": {
+      "latitude": 28.4164958,
+      "longitude": -16.5507875,
+      "source": "https://www.openstreetmap.org/relation/13848300",
+      "page": 11,
+      "aliases": [
+        "Plaza del Charco de los Camarones"
+      ]
+    },
+    "Freddino": {
+      "latitude": 28.4164958,
+      "longitude": -16.5507875,
+      "source": "https://www.openstreetmap.org/relation/13848300",
+      "page": 11,
+      "aliases": [
+        "Heladería Freddino"
+      ],
+      "reference": "Plaza del Charco, Puerto de la Cruz",
+      "address_source": "https://empresas.puertodelacruz.es/empresa/freddino"
+    },
+    "Loro Parque": {
+      "latitude": 28.4086089,
+      "longitude": -16.5648989,
+      "source": "https://www.openstreetmap.org/way/25059102",
+      "page": 11,
+      "aliases": [
+        "Loro Park"
+      ]
+    },
+    "Brunelli's Steakhouse": {
+      "latitude": 28.4098038,
+      "longitude": -16.5661513,
+      "source": "https://www.openstreetmap.org/node/5126142322",
+      "page": 11,
+      "aliases": [
+        "Brunelli’s Steakhouse",
+        "Brunelli's"
+      ]
+    },
+    "Icod de los Vinos": {
+      "latitude": 28.37241,
+      "longitude": -16.71188,
+      "source": "https://www.geonames.org/2516474",
+      "page": 12,
+      "aliases": [
+        "Icod"
+      ]
+    },
+    "Garachico": {
+      "latitude": 28.37365,
+      "longitude": -16.76342,
+      "source": "https://www.geonames.org/2517350",
+      "page": 12,
+      "aliases": []
+    },
+    "Punta de Teno": {
+      "latitude": 28.3422427,
+      "longitude": -16.9223207,
+      "source": "https://www.openstreetmap.org/node/10718550037",
+      "page": 12,
+      "aliases": []
+    },
+    "Buenavista del Norte": {
+      "latitude": 28.3721177,
+      "longitude": -16.8512557,
+      "source": "https://www.openstreetmap.org/node/314028800",
+      "page": 12,
+      "aliases": [
+        "Buenavista"
+      ]
+    },
+    "Faro de Punta de Teno": {
+      "latitude": 28.3420852,
+      "longitude": -16.9228587,
+      "source": "https://www.openstreetmap.org/way/570082211",
+      "page": 12,
+      "aliases": [
+        "Faro de Teno"
+      ]
+    },
+    "Plaza de San Marcos": {
+      "latitude": 28.3671204,
+      "longitude": -16.7213883,
+      "source": "https://www.openstreetmap.org/way/195580011",
+      "page": 12,
+      "aliases": [
+        "Plaza de San Marcos de Icod",
+        "Plaza de Andrés de Lorenzo Cáceres"
+      ],
+      "reference": "Plaza junto a la iglesia de San Marcos y el Drago, Icod"
+    },
+    "Drago Milenario": {
+      "latitude": 28.3666394,
+      "longitude": -16.7221922,
+      "source": "https://www.openstreetmap.org/node/676026140",
+      "page": 12,
+      "aliases": [
+        "Drago Milenario de Icod"
+      ]
+    },
+    "Parque del Drago": {
+      "latitude": 28.3662672,
+      "longitude": -16.7222737,
+      "source": "https://www.openstreetmap.org/way/568565919",
+      "page": 12,
+      "aliases": []
+    },
+    "Mariposario del Drago": {
+      "latitude": 28.3672855,
+      "longitude": -16.7222012,
+      "source": "https://www.openstreetmap.org/way/390787634",
+      "page": 12,
+      "aliases": []
+    },
+    "Casa del Plátano": {
+      "latitude": 28.3677652,
+      "longitude": -16.7214657,
+      "source": "https://www.openstreetmap.org/way/711501254",
+      "page": 12,
+      "aliases": []
+    },
+    "Castillo de San Miguel": {
+      "latitude": 28.3731701,
+      "longitude": -16.7660633,
+      "source": "https://www.openstreetmap.org/way/195580026",
+      "page": 12,
+      "aliases": []
+    },
+    "Piscinas Naturales del Caletón": {
+      "latitude": 28.3737295,
+      "longitude": -16.7664006,
+      "source": "https://www.openstreetmap.org/node/13625213901",
+      "page": 12,
+      "aliases": [
+        "El Caletón",
+        "Piscinas Naturales de El Caletón"
+      ]
+    },
+    "Plaza Juan González de la Torre": {
+      "latitude": 28.3722142,
+      "longitude": -16.7652671,
+      "source": "https://www.openstreetmap.org/way/25565902",
+      "page": 12,
+      "aliases": [
+        "Plaza de Juan González de la Torre"
+      ]
+    },
+    "Plaza de la Libertad": {
+      "latitude": 28.3731599,
+      "longitude": -16.7646161,
+      "source": "https://www.openstreetmap.org/way/459567617",
+      "page": 12,
+      "aliases": []
+    },
+    "Pizzería Rugantino": {
+      "latitude": 28.3747603,
+      "longitude": -16.7625512,
+      "source": "https://www.openstreetmap.org/node/9864753260",
+      "page": 12,
+      "aliases": [
+        "Rugantino"
+      ]
+    },
+    "Plaza de los Remedios": {
+      "latitude": 28.372099,
+      "longitude": -16.8514952,
+      "source": "https://www.openstreetmap.org/way/51137846",
+      "page": 13,
+      "aliases": [
+        "Plaza de Nuestra Señora de los Remedios"
+      ]
+    },
+    "Pastelería El Aderno": {
+      "latitude": 28.3714685,
+      "longitude": -16.850997,
+      "source": "https://www.openstreetmap.org/node/1666554593",
+      "page": 13,
+      "aliases": [
+        "El Aderno"
+      ]
+    },
+    "Estación de Buenavista": {
+      "latitude": 28.3704832,
+      "longitude": -16.8482741,
+      "source": "https://www.openstreetmap.org/way/215056768",
+      "page": 14,
+      "aliases": [
+        "Estación de Guaguas de Buenavista del Norte"
+      ]
+    },
+    "La Esperanza": {
+      "latitude": 28.45073,
+      "longitude": -16.36922,
+      "source": "https://www.geonames.org/2515989",
+      "page": 15,
+      "aliases": []
+    },
+    "Rotonda de Padre Anchieta": {
+      "latitude": 28.4808651,
+      "longitude": -16.3184272,
+      "source": "https://www.openstreetmap.org/way/142470450",
+      "page": 15,
+      "aliases": [
+        "Rotonda del Padre Anchieta"
+      ]
+    },
+    "Mirador de La Tarta": {
+      "latitude": 28.3340557,
+      "longitude": -16.4899599,
+      "source": "https://www.openstreetmap.org/node/678393401",
+      "page": 15,
+      "aliases": [
+        "La Tarta del Teide",
+        "Mirador La Tarta",
+        "La Tarta"
+      ]
+    },
+    "Mirador de Chipeque": {
+      "latitude": 28.3739825,
+      "longitude": -16.4638926,
+      "source": "https://www.openstreetmap.org/way/197145852",
+      "page": 15,
+      "aliases": [
+        "Chipeque"
+      ]
+    },
+    "Parador de las Cañadas del Teide": {
+      "latitude": 28.2244754,
+      "longitude": -16.6269628,
+      "source": "https://www.openstreetmap.org/way/1380345622",
+      "page": 15,
+      "aliases": [
+        "Parador del Teide",
+        "Las Cañadas del Teide"
+      ],
+      "reference": "Entorno del Parador"
+    },
+    "Aparcamiento de los Roques de García": {
+      "latitude": 28.223423,
+      "longitude": -16.6297784,
+      "source": "https://www.openstreetmap.org/way/28523155",
+      "page": 15,
+      "aliases": [
+        "Aparcamiento de La Ruleta"
+      ]
+    },
+    "Mirador de La Ruleta": {
+      "latitude": 28.2230447,
+      "longitude": -16.6312579,
+      "source": "https://www.openstreetmap.org/node/5273247122",
+      "page": 15,
+      "aliases": [
+        "La Ruleta"
+      ]
+    },
+    "Estación inferior del Teleférico del Teide": {
+      "latitude": 28.2545639,
+      "longitude": -16.6257918,
+      "source": "https://www.openstreetmap.org/node/1470920883",
+      "page": 16,
+      "aliases": [
+        "Teleférico del Teide",
+        "Teleféricos del Teide",
+        "Base del Teleférico del Teide"
+      ]
+    },
+    "Estación superior del Teleférico del Teide": {
+      "latitude": 28.2699266,
+      "longitude": -16.6388753,
+      "source": "https://www.openstreetmap.org/node/1470982268",
+      "page": 16,
+      "aliases": [
+        "La Rambleta"
+      ]
+    },
+    "Centro de Visitantes de El Portillo": {
+      "latitude": 28.3045593,
+      "longitude": -16.5666133,
+      "source": "https://www.openstreetmap.org/way/131179635",
+      "page": 16,
+      "aliases": [
+        "Centro de Visitantes del Portillo",
+        "El Portillo"
+      ]
+    },
+    "Costa Adeje": {
+      "latitude": 28.07774,
+      "longitude": -16.72969,
+      "source": "https://www.geonames.org/11072275",
+      "page": 16,
+      "aliases": []
+    },
+    "Playa de Torviscas": {
+      "latitude": 28.0823416,
+      "longitude": -16.7359578,
+      "source": "https://www.openstreetmap.org/node/9108708846",
+      "page": 16,
+      "aliases": [
+        "Torviscas"
+      ]
+    },
+    "Playa de Troya": {
+      "latitude": 28.0683644,
+      "longitude": -16.7333412,
+      "source": "https://www.openstreetmap.org/way/25516244",
+      "page": 17,
+      "aliases": [
+        "Troya"
+      ]
+    },
+    "Monkey Beach Club": {
+      "latitude": 28.0691066,
+      "longitude": -16.7326335,
+      "source": "https://www.openstreetmap.org/node/14316289519",
+      "page": 17,
+      "aliases": [
+        "Monkey"
+      ],
+      "reference": "Complejo Monkey Beach Club en Playa de Troya"
+    },
+    "BésameMucho": {
+      "latitude": 28.0691066,
+      "longitude": -16.7326335,
+      "source": "https://www.openstreetmap.org/node/14316289519",
+      "page": 17,
+      "aliases": [
+        "Bésame Mucho"
+      ]
+    },
+    "Kong": {
+      "latitude": 28.0689449,
+      "longitude": -16.7326389,
+      "source": "https://www.openstreetmap.org/node/314216800",
+      "page": 17,
+      "aliases": [
+        "Kong by Monkey"
+      ]
+    },
+    "Papagayo Beach Club": {
+      "latitude": 28.0665071,
+      "longitude": -16.7325513,
+      "source": "https://www.openstreetmap.org/node/2589234433",
+      "page": 18,
+      "aliases": [
+        "Papagayo"
+      ]
+    },
+    "Playa del Camisón": {
+      "latitude": 28.0526518,
+      "longitude": -16.7316348,
+      "source": "https://www.openstreetmap.org/way/25514520",
+      "page": 20,
+      "aliases": [
+        "Playa El Camisón",
+        "El Camisón"
+      ]
+    },
+    "Siam Park": {
+      "latitude": 28.072203,
+      "longitude": -16.7255595,
+      "source": "https://www.openstreetmap.org/way/41875761",
+      "page": 21,
+      "aliases": []
+    },
+    "Los Gigantes": {
+      "latitude": 28.24361,
+      "longitude": -16.84153,
+      "source": "https://www.geonames.org/6692470",
+      "page": 21,
+      "aliases": []
+    },
+    "Acantilado de Los Gigantes": {
+      "latitude": 28.2920576,
+      "longitude": -16.8708488,
+      "source": "https://www.openstreetmap.org/relation/2623467",
+      "page": 21,
+      "aliases": [
+        "Acantilados de Los Gigantes"
+      ],
+      "reference": "Punto de referencia del acantilado, no el núcleo urbano"
+    },
+    "Masca": {
+      "latitude": 28.3052572,
+      "longitude": -16.840501,
+      "source": "https://www.openstreetmap.org/node/263716278",
+      "page": 22,
+      "aliases": [
+        "Caserío de Masca"
+      ]
+    },
+    "Santiago del Teide": {
+      "latitude": 28.294,
+      "longitude": -16.81618,
+      "source": "https://www.geonames.org/2511070",
+      "page": 22,
+      "aliases": []
+    },
+    "Barranco de Masca": {
+      "latitude": 28.3039409,
+      "longitude": -16.8403009,
+      "source": "https://www.openstreetmap.org/way/1235318955",
+      "page": 22,
+      "aliases": [
+        "Camino del Barranco de Masca"
+      ],
+      "reference": "Inicio del sendero en Masca, no la desembocadura"
+    },
+    "Mirador de Masca": {
+      "latitude": 28.3032952,
+      "longitude": -16.8413495,
+      "source": "https://www.openstreetmap.org/node/6689858352",
+      "page": 22,
+      "aliases": [],
+      "reference": "Mirador del caserío de Masca"
+    },
+    "El Médano": {
+      "latitude": 28.04615,
+      "longitude": -16.53631,
+      "source": "https://www.geonames.org/2518346",
+      "page": 23,
+      "aliases": []
+    },
+    "Playa de El Médano": {
+      "latitude": 28.0438548,
+      "longitude": -16.5389158,
+      "source": "https://www.openstreetmap.org/way/25892385",
+      "page": 23,
+      "aliases": [
+        "Playa del Médano",
+        "Playa El Médano"
+      ]
+    },
+    "Playa de La Tejita": {
+      "latitude": 28.0310725,
+      "longitude": -16.5564177,
+      "source": "https://www.openstreetmap.org/way/1460822619",
+      "page": 23,
+      "aliases": [
+        "La Tejita",
+        "Playa La Tejita"
+      ]
+    },
+    "Montaña Roja": {
+      "latitude": 28.027022,
+      "longitude": -16.5490737,
+      "source": "https://www.openstreetmap.org/node/32316581",
+      "page": 23,
+      "aliases": []
+    },
+    "Los Cristianos": {
+      "latitude": 28.05011,
+      "longitude": -16.72008,
+      "source": "https://www.geonames.org/2514741",
+      "page": 23,
+      "aliases": []
+    },
+    "Playa de Los Cristianos": {
+      "latitude": 28.050152,
+      "longitude": -16.7175567,
+      "source": "https://www.openstreetmap.org/relation/1466712",
+      "page": 23,
+      "aliases": [
+        "Playa Los Cristianos"
+      ]
+    },
+    "Playa de Las Vistas": {
+      "latitude": 28.0510829,
+      "longitude": -16.7246108,
+      "source": "https://www.openstreetmap.org/way/25515310",
+      "page": 23,
+      "aliases": [
+        "Las Vistas",
+        "Playa Las Vistas"
+      ]
+    },
+    "El Sauzal": {
+      "latitude": 28.46667,
+      "longitude": -16.41667,
+      "source": "https://www.geonames.org/2511012",
+      "page": 24,
+      "aliases": []
+    },
+    "Terrazas del Sauzal": {
+      "latitude": 28.477718,
+      "longitude": -16.437831,
+      "source": "https://www.openstreetmap.org/node/5202189122",
+      "page": 24,
+      "aliases": [
+        "Terrazas de El Sauzal"
+      ]
+    },
+    "La Baranda": {
+      "latitude": 28.469677,
+      "longitude": -16.434397,
+      "source": "https://www.openstreetmap.org/node/1028154875",
+      "page": 24,
+      "aliases": []
+    },
+    "Santa Úrsula": {
+      "latitude": 28.42613,
+      "longitude": -16.48876,
+      "source": "https://www.geonames.org/2511091",
+      "page": 24,
+      "aliases": []
+    },
+    "Restaurante Las Vistas": {
+      "latitude": 28.4081644,
+      "longitude": -16.500961,
+      "source": "https://www.openstreetmap.org/node/6655236394",
+      "page": 24,
+      "aliases": [
+        "Bodegón Las Vistas"
+      ]
+    },
+    "El Calderito de la Abuela": {
+      "latitude": 28.4147192,
+      "longitude": -16.5067478,
+      "source": "https://www.openstreetmap.org/node/1175703407",
+      "page": 24,
+      "aliases": []
+    },
+    "Guachinche El Cubano": {
+      "latitude": 28.3962272,
+      "longitude": -16.5042245,
+      "source": "https://www.openstreetmap.org/node/2181175873",
+      "page": 24,
+      "aliases": [
+        "El Cubano"
+      ]
+    },
+    "Pizzería Gioconda": {
+      "latitude": 28.3909919,
+      "longitude": -16.5218035,
+      "source": "https://www.openstreetmap.org/way/757283138",
+      "page": 24,
+      "aliases": [
+        "Gioconda"
+      ],
+      "reference": "Plaza del Quinto Centenario, La Orotava",
+      "address_source": "https://www.findglocal.com/ES/Villa-de-la-Orotava/1898609190389460/Pizzer%C3%ADa-Gioconda"
+    },
+    "El Palestra": {
+      "latitude": 28.3919595,
+      "longitude": -16.5223846,
+      "source": "https://www.openstreetmap.org/way/190614060",
+      "page": 24,
+      "aliases": [
+        "Pizzería Palestra",
+        "Palestra"
+      ],
+      "reference": "Avenida de Canarias, La Orotava",
+      "address_source": "https://www.palestra.casa/"
+    },
+    "Cafetería Deyfe": {
+      "latitude": 28.39334,
+      "longitude": -16.5202856,
+      "source": "https://www.openstreetmap.org/way/25094203",
+      "page": 24,
+      "aliases": [
+        "Deyfe"
+      ],
+      "reference": "Calle San Juan Bosco, La Orotava",
+      "address_source": "https://www.laorotava.es/turismo/bar-cafeteria-deyfe/"
+    },
+    "Bar-Cafetería Australia": {
+      "latitude": 28.3930402,
+      "longitude": -16.5197041,
+      "source": "https://www.openstreetmap.org/way/91280433",
+      "page": 24,
+      "aliases": [
+        "Cafetería Australia",
+        "Bar Australia"
+      ],
+      "reference": "Calle Alfonso Trujillo, La Orotava",
+      "address_source": "https://cafezota.com/cafes/cafeteria-australia/"
+    },
+    "Bar El Paraíso": {
+      "latitude": 28.4252776,
+      "longitude": -16.4831157,
+      "source": "https://www.openstreetmap.org/node/4066761889",
+      "page": 24,
+      "aliases": [
+        "Bar Paraíso"
+      ],
+      "reference": "Carretera España 129, Santa Úrsula",
+      "address_source": "https://www.findglocal.com/ES/Santa-%C3%9Arsula/1048517758566454/Bar-Paraiso---Pizzeria-Arepera"
+    },
+    "Cafetería Zumería Mango": {
+      "latitude": 28.417701,
+      "longitude": -16.5509744,
+      "source": "https://www.openstreetmap.org/way/244400893",
+      "page": 24,
+      "aliases": [
+        "Zumería Mango",
+        "Cafetería Mango"
+      ],
+      "reference": "Calle Mequínez junto a la plaza del Charco, Puerto de la Cruz",
+      "address_source": "https://empresas.puertodelacruz.es/index.php/taxonomy/term/311?page=2"
+    },
+    "El Track": {
+      "latitude": 28.4164958,
+      "longitude": -16.5507875,
+      "source": "https://www.openstreetmap.org/relation/13848300",
+      "page": 24,
+      "aliases": [
+        "Burger Track"
+      ],
+      "reference": "Plaza del Charco, Puerto de la Cruz",
+      "address_source": "https://www.tripadvisor.es/Restaurant_Review-g187481-d878549-Reviews-or30-Track-Puerto_de_la_Cruz_Tenerife_Canary_Islands.html"
+    },
+    "Arepera La Carajita": {
+      "latitude": 28.396888,
+      "longitude": -16.5651495,
+      "source": "https://www.openstreetmap.org/node/2113546777",
+      "page": 25,
+      "aliases": [
+        "La Carajita"
+      ]
+    },
+    "Atuvera": {
+      "latitude": 28.3961217,
+      "longitude": -16.556306,
+      "source": "https://www.openstreetmap.org/node/4306432213",
+      "page": 25,
+      "aliases": []
+    },
+    "Restaurante Fujiyama": {
+      "latitude": 28.4672444,
+      "longitude": -16.25006,
+      "source": "https://www.openstreetmap.org/node/2622295457",
+      "page": 25,
+      "aliases": [
+        "Fujiyama"
+      ]
+    },
+    "Adeje": {
+      "latitude": 28.12271,
+      "longitude": -16.726,
+      "source": "https://www.geonames.org/2522437",
+      "page": null,
+      "aliases": []
+    },
+    "Cielo": {
+      "latitude": 28.0691066,
+      "longitude": -16.7326335,
+      "source": "https://www.openstreetmap.org/node/14316289519",
+      "page": 17,
+      "aliases": [
+        "Cielo Monkey Beach Club"
+      ],
+      "reference": "Complejo Monkey Beach Club en Playa de Troya"
+    }
+  },
+  "areas": {
+    "Tenerife": [
+      "La Orotava",
+      "Costa Adeje",
+      "Pico del Teide"
+    ],
+    "Norte de Tenerife": [
+      "Puerto de la Cruz",
+      "La Orotava"
+    ],
+    "Sur de Tenerife": [
+      "Los Cristianos",
+      "Costa Adeje"
+    ],
+    "Isla Baja": [
+      "Garachico",
+      "Buenavista del Norte",
+      "Punta de Teno"
+    ],
+    "TF-5": [
+      "San Cristóbal de La Laguna",
+      "La Orotava"
+    ],
+    "TF-42": [
+      "Icod de los Vinos",
+      "Garachico"
+    ],
+    "TF-24": [
+      "La Esperanza",
+      "Mirador de La Tarta"
+    ],
+    "Carretera de Punta de Teno": [
+      "Buenavista del Norte",
+      "Faro de Punta de Teno"
+    ],
+    "TF5": [
+      "San Cristóbal de La Laguna",
+      "La Orotava"
+    ],
+    "TF42": [
+      "Icod de los Vinos",
+      "Garachico"
+    ],
+    "TF24": [
+      "La Esperanza",
+      "Mirador de La Tarta"
+    ],
+    "Carretera de La Esperanza": [
+      "La Esperanza",
+      "Mirador de La Tarta"
+    ],
+    "Zona Norte": [
+      "Puerto de la Cruz",
+      "La Orotava"
+    ],
+    "Zona Sur": [
+      "Los Cristianos",
+      "Costa Adeje"
+    ],
+    "La Isla Baja": [
+      "Garachico",
+      "Buenavista del Norte",
+      "Punta de Teno"
+    ]
+  }
+}
