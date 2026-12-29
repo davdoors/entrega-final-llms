@@ -1,0 +1,19 @@
+[project]
+name = "entrega-final-llms"
+version = "0.1.0"
+description = "Asistente turístico de Tenerife con RAG, conversación y herramientas"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic-settings",
+    "pydantic>=2.14.4",
+    "openai>=3.68.0",
+    "pypdf>=7.3.1",
+    "langchain-text-splitters>=1.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
