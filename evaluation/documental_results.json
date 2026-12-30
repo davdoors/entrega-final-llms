@@ -1,0 +1,463 @@
+{
+  "configuration": {
+    "llm_model": "gemini-3.1-flash-lite",
+    "embedding_model": "gemini-embedding-2",
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_tokens": 1500,
+    "chunk_size": 1000,
+    "chunk_overlap": 150,
+    "top_k": 4
+  },
+  "max_retries": 0,
+  "cases": [
+    {
+      "id": 1,
+      "question": "Según la guía, ¿qué tiene de peculiar el reloj de la Iglesia de la Concepción de La Laguna?",
+      "expected_pages": [
+        3
+      ],
+      "status": 200,
+      "seconds": 1.869,
+      "retrieved": [
+        {
+          "chunk": {
+            "content": "o Parque García Sanabria [vídeo - ubicación] \no Playa de Las Teresitas [vídeo - ubicación] \n \n \n \n \n• San Cristóbal de La Laguna \nEs ciudad Patrimonio de la Humanidad. Merece la pena un paseo por el centro, \nrepleto de edificios de estilo colonial. Quizás la ruta a seguir sería: \no Aparcar cerca de la Plaza de la Concepción [ubicación], donde se encuentra la \nIglesia de la Concepción (curiosidad: el número 4 de las manecillas del reloj \ndel torreón viene indicado, en números romanos, como “IIII” en lugar de \n“IV”).",
+            "source": "TENERIFE.pdf",
+            "page": 3
+          },
+          "score": 0.7435501100967862
+        },
+        {
+          "chunk": {
+            "content": "o Callejear dirección Plaza del Adelantado [ubicación] y tomar algo por ahí si \nhace buen tiempo (si queréis comer, os recomiendo La Cueva de Casiano - \nubicación – y pedir la batata con almogrote y, de resto, que os recomienden \nellos mismos). \n \nLos sitios de interés comentados son los siguientes: \n \no Plaza de la Iglesia de la Concepción [ubicación] \n \no Centro de La Laguna",
+            "source": "TENERIFE.pdf",
+            "page": 4
+          },
+          "score": 0.7226877417180748
+        },
+        {
+          "chunk": {
+            "content": "De La Orotava os recomendaría aparcar en esta explanada e ir caminando hacia la \nconocida como Plaza de Anita (no es su nombre oficial, pero todo el mundo la \nconoce por este nombre). Ahí podréis ver el Liceo de Taoro y los Jardínes Victoria. \nUna vez visto esto, recorrer la Calle de la Carrera, donde se puede ver el \nayuntamiento de La Orotava, la Iglesia de La Concepción, la casa Lercaro y la Casa de \nlos Balcones. Al final de esta calle también está el molino de Chano, donde podréis \ncomprar gofio si os apetece. \nCuriosidades: \n \no El casco histórico de La Orotava es Conjunto Histórico Artístico Nacional y \nPatrimonio Cultural Europeo. \no Es el municipio más alto de España y con mayor desnivel, ya que va desde el \nmar hasta el pico del Teide (3.718 m), pues gran parte del Parque Nacional \ndel Teide pertenece a La Orotava. \no En las fiestas de La Orotava (consideradas Fiestas de Interés Turístico \nNacional) se hace una alfombra gigante de arenas y tierras procedentes del",
+            "source": "TENERIFE.pdf",
+            "page": 9
+          },
+          "score": 0.6759950526230197
+        },
+        {
+          "chunk": {
+            "content": "tendréis poca playa (especialmente a la del Ancón) y tened mucho respeto al mar en \nestas playas, que la corriente es muy traicionera. \n \n• Puerto de La Cruz \nEs la zona turística del Norte de Tenerife. De hecho, hace años era el núcleo turístico \nde la isla hasta que empezó a ganar mucho peso el Sur de Tenerife. \n \n \nPara visitar el Puerto de la Cruz, os recomendaría aparcar en la explanada del muelle \ne ir caminando desde el Muelle hasta la Playa Martiánez recorriendo la Calle de \nSanto Domingo, la calle de San Telmo y la avenida de Cristóbal Colón. En este \nrecorrido podréis ver la Plaza de Europa (quizás buen sitio para alguna fotillo desde \nla parte de arriba de la plaza) o el Lago de Martiánez, que son un conjunto de \npiscinas naturales. \nUna vez llegados a la Playa Martiánez, volvería por el mismo camino hasta el \nprincipio de la calle de San Telmo y bajaría por la calle Quintana hasta la Plaza del",
+            "source": "TENERIFE.pdf",
+            "page": 11
+          },
+          "score": 0.6647765906740444
+        }
+      ],
+      "response": {
+        "answer": "La peculiaridad del reloj de la torre de la Iglesia de la Concepción en San Cristóbal de La Laguna es que el número 4 de sus manecillas está representado con números romanos como \"IIII\" en lugar de \"IV\".",
+        "evidence_sufficient": true,
+        "sources": [
+          {
+            "chunk_id": 1,
+            "source": "TENERIFE.pdf",
+            "page": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "question": "Según la guía, ¿dónde recomienda comer en La Laguna y qué plato propone pedir?",
+      "expected_pages": [
+        4
+      ],
+      "status": 200,
+      "seconds": 1.405,
+      "retrieved": [
+        {
+          "chunk": {
+            "content": "o Callejear dirección Plaza del Adelantado [ubicación] y tomar algo por ahí si \nhace buen tiempo (si queréis comer, os recomiendo La Cueva de Casiano - \nubicación – y pedir la batata con almogrote y, de resto, que os recomienden \nellos mismos). \n \nLos sitios de interés comentados son los siguientes: \n \no Plaza de la Iglesia de la Concepción [ubicación] \n \no Centro de La Laguna",
+            "source": "TENERIFE.pdf",
+            "page": 4
+          },
+          "score": 0.7955767530142012
+        },
+        {
+          "chunk": {
+            "content": "OTRAS VAINAS \n \n• Sitios para comer (sobre todo os podré decir de zona norte) \no Zona Norte \n▪ Terrazas del Sauzal (zona de El Sauzal [ubicación] – entre La Laguna y \nLa Orotava. Tienen unas vistas espectaculares y está dentro de la Guía \nMichelín). [web] \n▪ La Baranda (zona de El Sauzal [ubicación]. Otro que tiene unas vistas \nespectaculares. Este es ideal para desayunar o merendar.) [web] \n▪ Restaurante Las Vistas (zona de Santa Úrsula [ubicación] – cerca de La \nOrotava). [Tripadvisor] \n▪ El Calderito de la Abuela (zona de Santa Úrsula [ubicación]). [web] \n \n▪ Guachinche El Cubano (zona de Santa Úrsula [ubicación]. Para llegar \natravesaréis una especie de camino de tierra, meteos sin miedo. Si \nvais a Tenerife y no probáis una experiencia en Guachinche, no habéis \nido a Tenerife. Os podría recomendar toda la carta, prácticamente – \nde hecho, no. No podría, ya que en un guachinche no hay carta. Y de \nbebidas solo hay tres cosas: vino, seven up para mezclar con el vino, y",
+            "source": "TENERIFE.pdf",
+            "page": 24
+          },
+          "score": 0.7563348660303008
+        },
+        {
+          "chunk": {
+            "content": "▪ Arepera La Carajita (entre La Orotava y el Puerto de la Cruz \n[ubicación]. Este sitio tiene las mejores arepas que podréis comer en \nvuestra vida y son baratísimas. Recomendación: La Fogalera y Reina \nPepiada. Y pedir de entrantes una degustación de cachapitas). \nImportante ir con hambre.  \n▪ Atuvera (entre La Orotava y el Puerto de la Cruz [ubicación]). \nRecomendable reservar. \n▪ Restaurante Fujiyama (sushi en la zona de Santa Cruz [ubicación]) \n \nY me estoy dejando tropecientos mil sitios, pero disfrutad de la isla y organizad bien los días \npara que os cunda.  \nUn abrazo.",
+            "source": "TENERIFE.pdf",
+            "page": 25
+          },
+          "score": 0.7463021741145792
+        },
+        {
+          "chunk": {
+            "content": "o Parque García Sanabria [vídeo - ubicación] \no Playa de Las Teresitas [vídeo - ubicación] \n \n \n \n \n• San Cristóbal de La Laguna \nEs ciudad Patrimonio de la Humanidad. Merece la pena un paseo por el centro, \nrepleto de edificios de estilo colonial. Quizás la ruta a seguir sería: \no Aparcar cerca de la Plaza de la Concepción [ubicación], donde se encuentra la \nIglesia de la Concepción (curiosidad: el número 4 de las manecillas del reloj \ndel torreón viene indicado, en números romanos, como “IIII” en lugar de \n“IV”).",
+            "source": "TENERIFE.pdf",
+            "page": 3
+          },
+          "score": 0.7114912516981416
+        }
+      ],
+      "response": {
+        "answer": "La guía recomienda comer en el restaurante La Cueva de Casiano, ubicado cerca de la Plaza del Adelantado en La Laguna. El plato que propone pedir es la batata con almogrote.",
+        "evidence_sufficient": true,
+        "sources": [
+          {
+            "chunk_id": 1,
+            "source": "TENERIFE.pdf",
+            "page": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "question": "¿Qué precauciones indica la guía para visitar las playas de La Orotava y cuál señala como de difícil acceso?",
+      "expected_pages": [
+        10,
+        11
+      ],
+      "status": 200,
+      "seconds": 1.41,
+      "retrieved": [
+        {
+          "chunk": {
+            "content": "o La Playa de Los Patos \no Playa del Ancón \n \nNota: Para llegar estas playas hay que caminar un rato y algunas son de difícil acceso \n(la de Los Patos). También hay que ir a estas playas cuando la marea esté baja, si no",
+            "source": "TENERIFE.pdf",
+            "page": 10
+          },
+          "score": 0.7720383651300281
+        },
+        {
+          "chunk": {
+            "content": "tendréis poca playa (especialmente a la del Ancón) y tened mucho respeto al mar en \nestas playas, que la corriente es muy traicionera. \n \n• Puerto de La Cruz \nEs la zona turística del Norte de Tenerife. De hecho, hace años era el núcleo turístico \nde la isla hasta que empezó a ganar mucho peso el Sur de Tenerife. \n \n \nPara visitar el Puerto de la Cruz, os recomendaría aparcar en la explanada del muelle \ne ir caminando desde el Muelle hasta la Playa Martiánez recorriendo la Calle de \nSanto Domingo, la calle de San Telmo y la avenida de Cristóbal Colón. En este \nrecorrido podréis ver la Plaza de Europa (quizás buen sitio para alguna fotillo desde \nla parte de arriba de la plaza) o el Lago de Martiánez, que son un conjunto de \npiscinas naturales. \nUna vez llegados a la Playa Martiánez, volvería por el mismo camino hasta el \nprincipio de la calle de San Telmo y bajaría por la calle Quintana hasta la Plaza del",
+            "source": "TENERIFE.pdf",
+            "page": 11
+          },
+          "score": 0.7631703522905999
+        },
+        {
+          "chunk": {
+            "content": "Nacional) se hace una alfombra gigante de arenas y tierras procedentes del \nTeide y tiene el récord Guinness de mayor tapiz de tierra del mundo. \nA La Orotava pertenecen tres playas de las que os aconsejo visitar al menos una: \n \no La Playa del Bollullo",
+            "source": "TENERIFE.pdf",
+            "page": 9
+          },
+          "score": 0.7433285071510619
+        },
+        {
+          "chunk": {
+            "content": "o Playa de Benijo [vídeo - ubicación] \nPlaya de arena negra, si el día está despejado, de los atardeceres más \nespectaculares que podéis ver en la isla. \nPara llegar a esta playa, aparcar por aquí y, para acceder a la playa, se accede \ndesde aquí (puede ser que os encontréis con el acceso cortado con una valla, \npero da igual, podéis acceder igualmente). \n• La Orotava \nEste es el pueblo más bonito y maravilloso del mundo (no es porque yo sea de allí).",
+            "source": "TENERIFE.pdf",
+            "page": 8
+          },
+          "score": 0.738627065767975
+        }
+      ],
+      "response": {
+        "answer": "Para visitar las playas de La Orotava (Los Patos, El Ancón y El Bollullo), la guía recomienda caminar para llegar a ellas, acudir cuando la marea esté baja para disponer de suficiente espacio de playa y tener mucho respeto al mar debido a que las corrientes son muy traicioneras. La playa señalada como de difícil acceso es la de Los Patos.",
+        "evidence_sufficient": true,
+        "sources": [
+          {
+            "chunk_id": 1,
+            "source": "TENERIFE.pdf",
+            "page": 10
+          },
+          {
+            "chunk_id": 2,
+            "source": "TENERIFE.pdf",
+            "page": 11
+          },
+          {
+            "chunk_id": 3,
+            "source": "TENERIFE.pdf",
+            "page": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "question": "Según la guía, ¿qué puedo ver en Icod de los Vinos y qué piscinas naturales menciona en Garachico?",
+      "expected_pages": [
+        12
+      ],
+      "status": 200,
+      "seconds": 1.284,
+      "retrieved": [
+        {
+          "chunk": {
+            "content": "en el mundo por su tamaño y por su edad) y callejear un poco por ahí por \ndonde os apetezca. Creo que se puede entrar al Parque del Drago (no sé si \nse requiere entrada) y también hay un Mariposario del Drago (un sitio \ndonde, valga la redundancia, podéis ver muchas mariposas distintas y cuyas \nentradas podéis consultar aquí). En Icod también está la Casa del Plátano. \n \n \no Al bajar a Garachico [vídeo] aparcar quizás por aquí e ir hacia el Castillo de \nSan Miguel, donde se encuentran las Piscinas Naturales del Caletón y donde \nsi queréis os podéis pegar un chuso (un baño, para que os vayáis empapando \nde jerga canaria). Luego iría dirección hacia la Plaza Juan González de la Torre \ny subiría hacia la Plaza de la Libertad, cerveza bien fresquita y callejear un \npoco por ahí. En Garachico se encuentra una pizzería que es buenísima, su \nnombre es Pizzería Rugantino (consultad los horarios).",
+            "source": "TENERIFE.pdf",
+            "page": 12
+          },
+          "score": 0.7918954769562574
+        },
+        {
+          "chunk": {
+            "content": "• Isla Baja (Icod de los Vinos, Garachico y Punta de Teno) \nUna ruta tipiquísima de nosotros algún domingo que hace buen tiempo es ir hacia la \nzona de la isla que nosotros comúnmente llamamos como “la Isla Baja” y que \nengloba la zona noroeste de la isla (lo suyo es ir desde la zona de La Orotava por la \nTF5 y la TF42). \nConcretamente nosotros solemos pararnos en Garachico, pero si vais por esta zona \nlo recomendable sería que vierais de un plumazo Icod de los Vinos, Garachico y, si \nseguís más hacia esta punta de la isla, ver quizás Buenavista y el faro de Punta de \nTeno. \nLa ruta aconsejada por nosotros para este plan sería quizás la siguiente: \no En Icod de los Vinos [vídeo] ir hasta la Plaza de San Marcos y ver el Drago \nMilenario (el drago es otra estampa típica de Tenerife y es un árbol único \nen el mundo por su tamaño y por su edad) y callejear un poco por ahí por \ndonde os apetezca. Creo que se puede entrar al Parque del Drago (no sé si",
+            "source": "TENERIFE.pdf",
+            "page": 12
+          },
+          "score": 0.7881041393275958
+        },
+        {
+          "chunk": {
+            "content": "tendréis poca playa (especialmente a la del Ancón) y tened mucho respeto al mar en \nestas playas, que la corriente es muy traicionera. \n \n• Puerto de La Cruz \nEs la zona turística del Norte de Tenerife. De hecho, hace años era el núcleo turístico \nde la isla hasta que empezó a ganar mucho peso el Sur de Tenerife. \n \n \nPara visitar el Puerto de la Cruz, os recomendaría aparcar en la explanada del muelle \ne ir caminando desde el Muelle hasta la Playa Martiánez recorriendo la Calle de \nSanto Domingo, la calle de San Telmo y la avenida de Cristóbal Colón. En este \nrecorrido podréis ver la Plaza de Europa (quizás buen sitio para alguna fotillo desde \nla parte de arriba de la plaza) o el Lago de Martiánez, que son un conjunto de \npiscinas naturales. \nUna vez llegados a la Playa Martiánez, volvería por el mismo camino hasta el \nprincipio de la calle de San Telmo y bajaría por la calle Quintana hasta la Plaza del",
+            "source": "TENERIFE.pdf",
+            "page": 11
+          },
+          "score": 0.7448806772364494
+        },
+        {
+          "chunk": {
+            "content": "OTRAS VAINAS \n \n• Sitios para comer (sobre todo os podré decir de zona norte) \no Zona Norte \n▪ Terrazas del Sauzal (zona de El Sauzal [ubicación] – entre La Laguna y \nLa Orotava. Tienen unas vistas espectaculares y está dentro de la Guía \nMichelín). [web] \n▪ La Baranda (zona de El Sauzal [ubicación]. Otro que tiene unas vistas \nespectaculares. Este es ideal para desayunar o merendar.) [web] \n▪ Restaurante Las Vistas (zona de Santa Úrsula [ubicación] – cerca de La \nOrotava). [Tripadvisor] \n▪ El Calderito de la Abuela (zona de Santa Úrsula [ubicación]). [web] \n \n▪ Guachinche El Cubano (zona de Santa Úrsula [ubicación]. Para llegar \natravesaréis una especie de camino de tierra, meteos sin miedo. Si \nvais a Tenerife y no probáis una experiencia en Guachinche, no habéis \nido a Tenerife. Os podría recomendar toda la carta, prácticamente – \nde hecho, no. No podría, ya que en un guachinche no hay carta. Y de \nbebidas solo hay tres cosas: vino, seven up para mezclar con el vino, y",
+            "source": "TENERIFE.pdf",
+            "page": 24
+          },
+          "score": 0.7344831944211461
+        }
+      ],
+      "response": {
+        "answer": "En Icod de los Vinos puedes visitar la Plaza de San Marcos, ver el Drago Milenario, entrar al Parque del Drago, visitar el Mariposario del Drago y conocer la Casa del Plátano. En cuanto a Garachico, la guía menciona las Piscinas Naturales del Caletón, situadas cerca del Castillo de San Miguel.",
+        "evidence_sufficient": true,
+        "sources": [
+          {
+            "chunk_id": 1,
+            "source": "TENERIFE.pdf",
+            "page": 12
+          },
+          {
+            "chunk_id": 2,
+            "source": "TENERIFE.pdf",
+            "page": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "question": "¿Por qué carretera recomienda la guía subir al Teide desde La Laguna y en qué mirador propone parar durante la subida?",
+      "expected_pages": [
+        15
+      ],
+      "status": 200,
+      "seconds": 2.141,
+      "retrieved": [
+        {
+          "chunk": {
+            "content": "• El Teide \nSi vais a Tenerife y no subís al Parque Nacional del Teide, simplemente no habéis \nestado en Tenerife. \n \nMi recomendación – esto es simplemente gustos personales míos – para subir al \nTeide es subir por la carretera TF24 (carretera de La Esperanza) desde la rotonda de \nPadre Anchieta en La Laguna. \nUn sitio en el que me gusta parar subiendo por esta carretera es el Mirador de La \nTarta (se llama “La Tarta del Teide” porque la curva que vais a ver aquí tiene \ndiferentes colores la piedra y parece eso, una tarta). Desde aquí si tenéis la suerte de \nque esté nublado en el Norte, vais a ver un mar de nubes espectacular (el mar de \nnubes también es espectacular verlo desde el Mirador de Chipeque). \n \nLo suyo al subir al Teide es llegar hasta el Parador de las Cañadas del Teide y aparcar \npor aquí para ir al mirador de La Ruleta y ver la que probablemente sea la estampa \nmás famosa de la isla:",
+            "source": "TENERIFE.pdf",
+            "page": 15
+          },
+          "score": 0.7938420795787825
+        },
+        {
+          "chunk": {
+            "content": "Si queréis subir hasta el pico del Teide, podéis hacerlo desde aquí haciendo uso de \nlos teleféricos del Teide. Y, si queréis más info sobre el Teide, podéis ir al Centro de \nVisitantes de El Portillo que es gratis. \nSi os apetece, podéis subir de noche cuando esté despejado, ya que desde El Teide \npodréis ver uno de los cielos estrellados más espectaculares del mundo. \n \n \n \nZONA SUR \n• Costa Adeje \nCosta Adeje es actualmente la zona turística por excelencia de Tenerife. Es donde se \nconcentran la mayor cantidad de hoteles de lujo, las zonas de playa de arena blanca \n(en el norte de la isla las playas son más de arena negra), las zonas de ocio (pubs, \ndiscotecas, parques acuáticos, etc.). \nDe esta zona os recomendaríamos las siguientes playas: \no Playa de Torviscas",
+            "source": "TENERIFE.pdf",
+            "page": 16
+          },
+          "score": 0.7339306496150854
+        },
+        {
+          "chunk": {
+            "content": "• Parque rural de Anaga \nEs un espacio natural protegido, declarado Reserva de la Biosfera y que cuenta con la \nmayor cantidad de endemismos de Europa. \nTiene bastantes miradores chulísimos y rutas que podéis hacer si os mola este tipo \nde planes y si teníais pensado alguna caminata (véase Las Mejores Rutas en Parque \nRural de Anaga). \nVisitar esta zona de la isla es un must y lo suyo sería que aprovecharais un día, os \nlevantarais temprano, visitarais La Laguna y desayunarais por allí y ya luego rollo \n11:00-12:00 tiréis hacia Anaga, parando en algunos de los miradores y llegando hasta \nla Playa de Benijo (imprescindible que esté soleado para poder ver el atardecer en \nesta playa, ya que es espectacular). \n \nAlgunos de los miradores que os recomiendo en la ruta por Anaga: \no Mirador de La Jardina (diría que es mi mirador favorito) [ubicación]",
+            "source": "TENERIFE.pdf",
+            "page": 5
+          },
+          "score": 0.7225487414813404
+        },
+        {
+          "chunk": {
+            "content": "• Isla Baja (Icod de los Vinos, Garachico y Punta de Teno) \nUna ruta tipiquísima de nosotros algún domingo que hace buen tiempo es ir hacia la \nzona de la isla que nosotros comúnmente llamamos como “la Isla Baja” y que \nengloba la zona noroeste de la isla (lo suyo es ir desde la zona de La Orotava por la \nTF5 y la TF42). \nConcretamente nosotros solemos pararnos en Garachico, pero si vais por esta zona \nlo recomendable sería que vierais de un plumazo Icod de los Vinos, Garachico y, si \nseguís más hacia esta punta de la isla, ver quizás Buenavista y el faro de Punta de \nTeno. \nLa ruta aconsejada por nosotros para este plan sería quizás la siguiente: \no En Icod de los Vinos [vídeo] ir hasta la Plaza de San Marcos y ver el Drago \nMilenario (el drago es otra estampa típica de Tenerife y es un árbol único \nen el mundo por su tamaño y por su edad) y callejear un poco por ahí por \ndonde os apetezca. Creo que se puede entrar al Parque del Drago (no sé si",
+            "source": "TENERIFE.pdf",
+            "page": 12
+          },
+          "score": 0.7158975896443139
+        }
+      ],
+      "response": {
+        "answer": "La guía recomienda subir al Teide desde La Laguna utilizando la carretera TF-24, conocida como la carretera de La Esperanza. Durante el ascenso, propone realizar una parada en el Mirador de La Tarta.",
+        "evidence_sufficient": true,
+        "sources": [
+          {
+            "chunk_id": 1,
+            "source": "TENERIFE.pdf",
+            "page": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "question": "Según la guía, ¿qué actividades se pueden hacer en Los Gigantes?",
+      "expected_pages": [
+        21
+      ],
+      "status": 200,
+      "seconds": 1.433,
+      "retrieved": [
+        {
+          "chunk": {
+            "content": "vainas. Para consultar información sobre este tipo de excursiones, visitad este enlace \no buscad vosotros mismos que seguro que encontráis un montón de actividades al \nllegar a Los Gigantes.",
+            "source": "TENERIFE.pdf",
+            "page": 21
+          },
+          "score": 0.8135911841471943
+        },
+        {
+          "chunk": {
+            "content": "En la zona de Costa Adeje debéis ir sí o sí al Siam Park. \nEl Siam Park ha sido considerado 5 años consecutivos como el mejor parque \nacuático del mundo y cuenta en su haber con 5 récords mundiales (ola artificial más \ngrande del mundo – 4 metros (aunque creo que esto solo lo ponen de cara a cuando \nla gente reserva la playa artificial para hacer surf) -, el río lento más grande del \nmundo, mayor elevación dentro de este río, parque acuático con mayor diversidad \nde toboganes y edificación tailandesa más grande del mundo fuera de Asia), así que \nes visita obligatoria [vídeo]. \n \n• Los Gigantes \nLos Gigantes es una zona del Sur comúnmente conocida por el Acantilado de Los \nGigantes y donde se hacen las típicas excursiones para ver delfines y ballenas \n(recomendado). También podéis hacer excursiones en kayak, motos de agua y esas \nvainas. Para consultar información sobre este tipo de excursiones, visitad este enlace",
+            "source": "TENERIFE.pdf",
+            "page": 21
+          },
+          "score": 0.7590309193871649
+        },
+        {
+          "chunk": {
+            "content": "• Masca \nProbablemente no sea lo más idóneo situar Masca en el sur de la isla, pero dado que \npara visitar Masca tendréis que ir desde Santiago del Teide, pues aquí lo dejo. Creo \nque actualmente hay que reservar (y creo que con bastante antelación) para hacer la \nvisita del barranco de Masca (preparaos para caminar, pero merece mucho la pena). \nBuscad si hay ciertas restricciones, porque actualmente lo desconozco. En cualquier \ncaso, si no podéis o no queréis haceros la pateada del barranco de Masca, id a visitar \nel mirador aunque sea que es otra de las estampas típicas de la isla.",
+            "source": "TENERIFE.pdf",
+            "page": 22
+          },
+          "score": 0.7087627063456441
+        },
+        {
+          "chunk": {
+            "content": "Si queréis subir hasta el pico del Teide, podéis hacerlo desde aquí haciendo uso de \nlos teleféricos del Teide. Y, si queréis más info sobre el Teide, podéis ir al Centro de \nVisitantes de El Portillo que es gratis. \nSi os apetece, podéis subir de noche cuando esté despejado, ya que desde El Teide \npodréis ver uno de los cielos estrellados más espectaculares del mundo. \n \n \n \nZONA SUR \n• Costa Adeje \nCosta Adeje es actualmente la zona turística por excelencia de Tenerife. Es donde se \nconcentran la mayor cantidad de hoteles de lujo, las zonas de playa de arena blanca \n(en el norte de la isla las playas son más de arena negra), las zonas de ocio (pubs, \ndiscotecas, parques acuáticos, etc.). \nDe esta zona os recomendaríamos las siguientes playas: \no Playa de Torviscas",
+            "source": "TENERIFE.pdf",
+            "page": 16
+          },
+          "score": 0.6972355101393284
+        }
+      ],
+      "response": {
+        "answer": "En la zona de Los Gigantes, las actividades que se pueden realizar incluyen excursiones para ver delfines y ballenas, así como excursiones en kayak y motos de agua.",
+        "evidence_sufficient": true,
+        "sources": [
+          {
+            "chunk_id": 2,
+            "source": "TENERIFE.pdf",
+            "page": 21
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "question": "¿Qué alternativa propone la guía en Masca para quien no quiera recorrer el barranco y qué incertidumbre expresa sobre el acceso?",
+      "expected_pages": [
+        22
+      ],
+      "status": 200,
+      "seconds": 1.319,
+      "retrieved": [
+        {
+          "chunk": {
+            "content": "• Masca \nProbablemente no sea lo más idóneo situar Masca en el sur de la isla, pero dado que \npara visitar Masca tendréis que ir desde Santiago del Teide, pues aquí lo dejo. Creo \nque actualmente hay que reservar (y creo que con bastante antelación) para hacer la \nvisita del barranco de Masca (preparaos para caminar, pero merece mucho la pena). \nBuscad si hay ciertas restricciones, porque actualmente lo desconozco. En cualquier \ncaso, si no podéis o no queréis haceros la pateada del barranco de Masca, id a visitar \nel mirador aunque sea que es otra de las estampas típicas de la isla.",
+            "source": "TENERIFE.pdf",
+            "page": 22
+          },
+          "score": 0.7136038707958297
+        },
+        {
+          "chunk": {
+            "content": "o Si vais a llegar hasta Punta de Teno, consultad los horarios y los accesos, ya \nque creo que actualmente solo se puede ir en guagua (línea 369 de Titsa) \ndesde la Estación de Buenavista. \n \nCuriosidades: En la carretera de Punta de Teno se grabó el principio de la \npelícula de Fast & Furious 6 (muchas partes de la película se grabaron en \nTenerife, de hecho) – [vídeo].",
+            "source": "TENERIFE.pdf",
+            "page": 14
+          },
+          "score": 0.6756709218552456
+        },
+        {
+          "chunk": {
+            "content": "vainas. Para consultar información sobre este tipo de excursiones, visitad este enlace \no buscad vosotros mismos que seguro que encontráis un montón de actividades al \nllegar a Los Gigantes.",
+            "source": "TENERIFE.pdf",
+            "page": 21
+          },
+          "score": 0.6582717579198649
+        },
+        {
+          "chunk": {
+            "content": "• Isla Baja (Icod de los Vinos, Garachico y Punta de Teno) \nUna ruta tipiquísima de nosotros algún domingo que hace buen tiempo es ir hacia la \nzona de la isla que nosotros comúnmente llamamos como “la Isla Baja” y que \nengloba la zona noroeste de la isla (lo suyo es ir desde la zona de La Orotava por la \nTF5 y la TF42). \nConcretamente nosotros solemos pararnos en Garachico, pero si vais por esta zona \nlo recomendable sería que vierais de un plumazo Icod de los Vinos, Garachico y, si \nseguís más hacia esta punta de la isla, ver quizás Buenavista y el faro de Punta de \nTeno. \nLa ruta aconsejada por nosotros para este plan sería quizás la siguiente: \no En Icod de los Vinos [vídeo] ir hasta la Plaza de San Marcos y ver el Drago \nMilenario (el drago es otra estampa típica de Tenerife y es un árbol único \nen el mundo por su tamaño y por su edad) y callejear un poco por ahí por \ndonde os apetezca. Creo que se puede entrar al Parque del Drago (no sé si",
+            "source": "TENERIFE.pdf",
+            "page": 12
+          },
+          "score": 0.6390645328343296
+        }
+      ],
+      "response": {
+        "answer": "Para quienes no deseen realizar la caminata por el barranco de Masca, la guía propone visitar el mirador, ya que constituye una de las estampas típicas de la isla. Respecto al acceso al barranco, la guía expresa incertidumbre sobre si existen restricciones actuales para realizar la visita.",
+        "evidence_sufficient": true,
+        "sources": [
+          {
+            "chunk_id": 1,
+            "source": "TENERIFE.pdf",
+            "page": 22
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "question": "¿Qué arepera recomienda la guía entre La Orotava y Puerto de la Cruz y qué pide allí?",
+      "expected_pages": [
+        25
+      ],
+      "status": 200,
+      "seconds": 1.332,
+      "retrieved": [
+        {
+          "chunk": {
+            "content": "▪ Arepera La Carajita (entre La Orotava y el Puerto de la Cruz \n[ubicación]. Este sitio tiene las mejores arepas que podréis comer en \nvuestra vida y son baratísimas. Recomendación: La Fogalera y Reina \nPepiada. Y pedir de entrantes una degustación de cachapitas). \nImportante ir con hambre.  \n▪ Atuvera (entre La Orotava y el Puerto de la Cruz [ubicación]). \nRecomendable reservar. \n▪ Restaurante Fujiyama (sushi en la zona de Santa Cruz [ubicación]) \n \nY me estoy dejando tropecientos mil sitios, pero disfrutad de la isla y organizad bien los días \npara que os cunda.  \nUn abrazo.",
+            "source": "TENERIFE.pdf",
+            "page": 25
+          },
+          "score": 0.8025027616126462
+        },
+        {
+          "chunk": {
+            "content": "OTRAS VAINAS \n \n• Sitios para comer (sobre todo os podré decir de zona norte) \no Zona Norte \n▪ Terrazas del Sauzal (zona de El Sauzal [ubicación] – entre La Laguna y \nLa Orotava. Tienen unas vistas espectaculares y está dentro de la Guía \nMichelín). [web] \n▪ La Baranda (zona de El Sauzal [ubicación]. Otro que tiene unas vistas \nespectaculares. Este es ideal para desayunar o merendar.) [web] \n▪ Restaurante Las Vistas (zona de Santa Úrsula [ubicación] – cerca de La \nOrotava). [Tripadvisor] \n▪ El Calderito de la Abuela (zona de Santa Úrsula [ubicación]). [web] \n \n▪ Guachinche El Cubano (zona de Santa Úrsula [ubicación]. Para llegar \natravesaréis una especie de camino de tierra, meteos sin miedo. Si \nvais a Tenerife y no probáis una experiencia en Guachinche, no habéis \nido a Tenerife. Os podría recomendar toda la carta, prácticamente – \nde hecho, no. No podría, ya que en un guachinche no hay carta. Y de \nbebidas solo hay tres cosas: vino, seven up para mezclar con el vino, y",
+            "source": "TENERIFE.pdf",
+            "page": 24
+          },
+          "score": 0.7632798053692595
+        },
+        {
+          "chunk": {
+            "content": "▪ Pizzería Gioconda (zona de La Orotava [ubicación]) [Tripadvisor] \n▪ El Palestra (zona de La Orotava [ubicación]. Este es el típico sitio que \nha estado toda la vida en La Orotava y que te pides a domicilio cuando \ntienes el antojo. Nosotros solo pedimos una cosa: Plato feliz de pizza + \nNestea de mango-piña para beber. [Tripadvisor] \n▪ Sitios de bocadillos top: Cafetería Deyfe - Bar-Cafetería Australia - Bar \nEl Paraíso (espectacular la salsa de aguacate de aquí. \nRecomendación: menú feliz de bocadillo de pollo + Nestea de \nmango-piña) - Cafetería Zumería Mango - El Track \n \n \nNota:   los bocadillos de pollo del norte de Tenerife no son como los bocadillos \nque se hacen en otros lugares de España.   Recomiendo que lo prueben, está \nincreíble.",
+            "source": "TENERIFE.pdf",
+            "page": 24
+          },
+          "score": 0.7459974206509205
+        },
+        {
+          "chunk": {
+            "content": "principio de la calle de San Telmo y bajaría por la calle Quintana hasta la Plaza del \nCharco (los helados del Freddino no están mal por si os apetece) y, de ahí, de vuelta \nal coche. \nEn el Puerto de la Cruz También se encuentra el Loro Parque, que ha sido \nconsiderado varios años como el Mejor Zoológico del Mundo. Normalmente es un \nmust que hay que ver en las turistadas de Tenerife (entradas aquí) y, cerca, tenéis el \nBrunelli's Steakhouse por si os queréis hinchar a carne.",
+            "source": "TENERIFE.pdf",
+            "page": 11
+          },
+          "score": 0.729874691142207
+        }
+      ],
+      "response": {
+        "answer": "La guía recomienda la Arepera La Carajita, situada entre La Orotava y el Puerto de la Cruz. Como recomendación, sugiere pedir la arepa La Fogalera y la Reina Pepiada, además de una degustación de cachapitas como entrante.",
+        "evidence_sufficient": true,
+        "sources": [
+          {
+            "chunk_id": 1,
+            "source": "TENERIFE.pdf",
+            "page": 25
+          }
+        ]
+      }
+    }
+  ]
+}

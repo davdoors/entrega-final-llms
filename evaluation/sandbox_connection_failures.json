@@ -1,0 +1,120 @@
+{
+  "configuration": {
+    "llm_model": "gemini-3.1-flash-lite",
+    "embedding_model": "gemini-embedding-2",
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_tokens": 1500,
+    "chunk_size": 1000,
+    "chunk_overlap": 150,
+    "top_k": 4
+  },
+  "max_retries": 0,
+  "cases": [
+    {
+      "id": 1,
+      "question": "Según la guía, ¿qué tiene de peculiar el reloj de la Iglesia de la Concepción de La Laguna?",
+      "expected_pages": [
+        3
+      ],
+      "status": 503,
+      "seconds": 0.098,
+      "retrieved": [],
+      "response": {
+        "detail": "No se puede conectar con el proveedor. Inténtalo de nuevo."
+      }
+    },
+    {
+      "id": 2,
+      "question": "Según la guía, ¿dónde recomienda comer en La Laguna y qué plato propone pedir?",
+      "expected_pages": [
+        4
+      ],
+      "status": 503,
+      "seconds": 0.03,
+      "retrieved": [],
+      "response": {
+        "detail": "No se puede conectar con el proveedor. Inténtalo de nuevo."
+      }
+    },
+    {
+      "id": 3,
+      "question": "¿Qué precauciones indica la guía para visitar las playas de La Orotava y cuál señala como de difícil acceso?",
+      "expected_pages": [
+        10,
+        11
+      ],
+      "status": 503,
+      "seconds": 0.028,
+      "retrieved": [],
+      "response": {
+        "detail": "No se puede conectar con el proveedor. Inténtalo de nuevo."
+      }
+    },
+    {
+      "id": 4,
+      "question": "Según la guía, ¿qué puedo ver en Icod de los Vinos y qué piscinas naturales menciona en Garachico?",
+      "expected_pages": [
+        12
+      ],
+      "status": 503,
+      "seconds": 0.026,
+      "retrieved": [],
+      "response": {
+        "detail": "No se puede conectar con el proveedor. Inténtalo de nuevo."
+      }
+    },
+    {
+      "id": 5,
+      "question": "¿Por qué carretera recomienda la guía subir al Teide desde La Laguna y en qué mirador propone parar durante la subida?",
+      "expected_pages": [
+        15
+      ],
+      "status": 503,
+      "seconds": 0.026,
+      "retrieved": [],
+      "response": {
+        "detail": "No se puede conectar con el proveedor. Inténtalo de nuevo."
+      }
+    },
+    {
+      "id": 6,
+      "question": "Según la guía, ¿qué actividades se pueden hacer en Los Gigantes?",
+      "expected_pages": [
+        21
+      ],
+      "status": 503,
+      "seconds": 0.026,
+      "retrieved": [],
+      "response": {
+        "detail": "No se puede conectar con el proveedor. Inténtalo de nuevo."
+      }
+    },
+    {
+      "id": 7,
+      "question": "¿Qué alternativa propone la guía en Masca para quien no quiera recorrer el barranco y qué incertidumbre expresa sobre el acceso?",
+      "expected_pages": [
+        22
+      ],
+      "status": 503,
+      "seconds": 0.028,
+      "retrieved": [],
+      "response": {
+        "detail": "No se puede conectar con el proveedor. Inténtalo de nuevo."
+      }
+    },
+    {
+      "id": 8,
+      "question": "¿Qué arepera recomienda la guía entre La Orotava y Puerto de la Cruz y qué pide allí?",
+      "expected_pages": [
+        25
+      ],
+      "status": 503,
+      "seconds": 0.027,
+      "retrieved": [],
+      "response": {
+        "detail": "No se puede conectar con el proveedor. Inténtalo de nuevo."
+      }
+    }
+  ]
+}

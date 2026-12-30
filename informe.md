@@ -46,6 +46,19 @@ Por último, vuelvo a llamar a Gemini para que genere la respuesta utilizando ta
 
 ![Cómo se integra la consulta meteorológica con el RAG y la conversación](./images/weather.png)
 
+Con esta prueba compruebo cómo utiliza el asistente el historial para completar la información que falta en un mensaje. Cuando el usuario dice «allí», necesita recuperar el lugar mencionado anteriormente. También debe distinguir qué datos conserva y cuáles cambian cuando el usuario introduce una localidad o una fecha nueva.
+
+| Pregunta en la misma conversación | Resultado registrado | Qué permite comprobar |
+|---|---|---|
+| ¿Qué temperaturas y probabilidad de precipitación se prevén hoy en Puerto de la Cruz? | Previsión de Open-Meteo para Puerto de la Cruz | Invocación de la herramienta con lugar y fecha |
+| ¿Y mañana allí? | Nueva previsión para Puerto de la Cruz | Conservación del lugar y cambio de fecha |
+| ¿Y en La Laguna pasado mañana? | Previsión para San Cristóbal de La Laguna | Cambio de lugar e interpretación de una fecha relativa |
+| ¿Qué tiempo hará en Adeje el 2 de marzo de 2030? | Error controlado por fecha fuera del horizonte disponible | Gestión de una fecha no admitida |
+| ¿Qué tiempo hará mañana en el pico del Teide? | Previsión para la cumbre, con referencia a 3715 m | Selección del punto concreto del catálogo |
+| ¿Qué tiempo hará mañana en Candelaria, Tenerife? | Error controlado por lugar fuera del catálogo | Reconocimiento del límite de cobertura |
+
+Los resultados de la tabla muestran ese comportamiento en la secuencia evaluada. La función `test_real_weather_conversation`, definida en [tests/test_rag_integration.py](tests/test_rag_integration.py), comprueba una ejecución de la herramienta por pregunta, la localidad devuelta, la identificación de Open-Meteo y el tratamiento de los errores. El alcance de esta prueba no incluye contrastar automáticamente todas las cifras y fechas de las respuestas ni reproducir una caída del proveedor.
+
 ## Conversar desde el navegador
 
 Hasta ahora, para interactuar con el asistente, necesito realizar peticiones a la API a través de Swagger o directamente desde Python. Además, para mantener el hilo de la conversación, tengo que gestionar manualmente el identificador de cada conversación.
@@ -69,3 +82,27 @@ Al probar la aplicación, he observado que Gemini devuelve fragmentos de texto b
 En el siguiente esquema muestro cómo se procesa la respuesta desde que Gemini comienza a generarla hasta que aparece en el chat.
 
 ![Funcionamiento del streaming y el buffer adaptativo](./images/streaming_paso_a_paso.png)
+
+
+## Evaluar las respuestas documentales
+
+| Pregunta evaluada | Páginas esperadas | Páginas recuperadas | Citas respaldadas | Valoración |
+|---|---|---|---|---|
+| Peculiaridad del reloj de la Concepción de La Laguna | 3 | 3, 4, 9, 11 | 1/1 | Satisfactoria |
+| Restaurante y plato recomendado en La Laguna | 4 | 4, 24, 25, 3 | 1/1 | Satisfactoria |
+| Precauciones en las playas de La Orotava | 10 y 11 | 10, 11, 9, 8 | 3/3 | Satisfactoria |
+| Visitas en Icod y piscinas de Garachico | 12 | 12, 12, 11, 24 | 2/2 | Contesta lo solicitado, pero presenta la entrada al Parque del Drago con mayor certeza que la guía |
+| Carretera y mirador para subir al Teide | 15 | 15, 16, 5, 12 | 1/1 | Satisfactoria |
+| Actividades en Los Gigantes | 21 | 21, 21, 22, 16 | 1/1 | Satisfactoria |
+| Alternativa al barranco de Masca e incertidumbre sobre su acceso | 22 | 22, 14, 21, 12 | 1/1 | Omite la posible necesidad de reserva |
+| Arepera y platos recomendados | 25 | 25, 24, 24, 11 | 1/1 | Satisfactoria |
+
+*Las páginas siguen la numeración del PDF desde 1. Una página puede aparecer varias veces porque se recuperan fragmentos distintos de ella. Las citas se cuentan por fragmento citado.*
+
+![Resultados de la evaluación documental](./evaluation/documental_summary.svg)
+
+En el gráfico resumo los resultados con cinco indicadores. El acierto entre los cuatro fragmentos indica si encuentro al menos una página esperada para cada pregunta. La cobertura comprueba si recupero todas las páginas necesarias; cuento nueve porque una pregunta requiere dos páginas. Las citas respaldadas corresponden a los once fragmentos citados que he revisado manualmente. Por último, distingo las respuestas que incluyen todo el contenido mínimo de aquellas que también conservan los matices de la guía y considero satisfactorias. Cada indicador utiliza su propio denominador.
+
+Para evaluar la búsqueda documental, preparo ocho preguntas y fijo las páginas esperadas y el contenido mínimo antes de consultar al modelo. Ejecuto cada pregunta de forma independiente, sin historial, y mantengo la configuración actual de cuatro fragmentos por búsqueda. Después reviso manualmente si las páginas recuperadas contienen la información necesaria, si las citas respaldan la respuesta y si esta responde de forma completa sin añadir afirmaciones sin respaldo.
+
+Los resultados me permiten distinguir la calidad de la recuperación de la calidad de la respuesta. En esta muestra, el buscador encuentra todas las páginas esperadas y las citas tienen respaldo documental. Sin embargo, citar una fuente adecuada no garantiza conservar todos sus matices ni incluir toda la información solicitada. Por ello, considero satisfactorias seis de las ocho respuestas y mantengo señaladas las dos limitaciones de la tabla. Con estos resultados no encuentro motivos suficientes para cambiar la fragmentación. La muestra es pequeña y seleccionada manualmente, por lo que no permite estimar la fiabilidad general del asistente ni comprobar la actualidad de la guía.
