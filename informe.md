@@ -1,5 +1,9 @@
 # Informe de la entrega final LLMs
 
+He desarrollado un asistente turístico para ayudar a planificar una visita a Tenerife. Mi objetivo es que el usuario pueda preguntar qué visitar, comprobar en qué páginas de la guía se basa cada recomendación y consultar la previsión del tiempo sin perder el hilo de la conversación.
+
+He construido la aplicación ladrillo a ladrillo, incorporando nuevas funcionalidades sobre las que ya tenía implementadas. A medida que terminaba cada una de ellas, iba redactando el apartado correspondiente de este informe. Por este motivo, el documento sigue el mismo orden en el que he desarrollado la aplicación, desde la preparación de la guía hasta la implementación del chat, la evaluación de las respuestas y las mejoras en su presentación.
+
 ## Preparar el documento para hacer la busqueda semántica
 
 Preparo el documento y lo guardo en SQLite para evitar repetir el procesamiento y consumir cuota del proveedor de IA cada vez que arranca la aplicación. Así, despues de reiniciar la app, se cargan desde la memoria texto, vector y metadatos (como fuente y página) sin tener que regenerarlos. Cuando llega una pregunta, simplemente se genera su embedding y lo comparo con los vectores guardados y se recupera los chunks mas relevantes. ![pdf_preparation](./images/pdf_preparation.png)

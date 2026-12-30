@@ -13,7 +13,7 @@ cp -n .env.example .env
 ```
 
 Completar `GEMINI_API_KEY` en `.env`. La plantilla incluye modelos y parámetros configurables.
-La clave es necesaria para indexar y buscar con Gemini; esas operaciones consumen cuota.
+Indexar, buscar y generar respuestas requieren la clave de Gemini y consumen cuota.
 No subir `.env` a Git.
 
 ## Índice y búsqueda
@@ -28,7 +28,8 @@ El índice se guarda en `storage/index.sqlite3` (configurable con `INDEX_PATH`),
 `load` lo comprueba sin llamar a Gemini; `search` devuelve fragmentos con fuente y página.
 El PDF debe seguir disponible en `DOCUMENT_PATH`.
 
-Si cambia el documento o la configuración, o el índice está dañado, reconstruirlo:
+Usa `build` solo la primera vez. Si el índice se daña o cambian el PDF, la fragmentación,
+el modelo de embeddings o `LLM_BASE_URL`, reconstruye el índice:
 
 ```bash
 uv run python -m app.index_cli build --rebuild
@@ -45,6 +46,7 @@ El chat crea la conversación al preguntar. Pulsa Intro para enviar o Mayús+Int
 cambiar de línea. Detener descarta el borrador. Una vez validada la respuesta,
 Ver todo muestra el texto pendiente. Reiniciar borra el historial.
 Abre las páginas citadas desde la respuesta. Al recargar empiezas otra conversación.
+Desmarca **Formato mejorado** para recibir texto sencillo (en la API, `"enhanced_format": false`).
 
 `POST /conversations/UUID/messages/stream` acepta la misma pregunta y devuelve
 eventos JSON por línea (`status`, `delta`, `done` o `error`). Solo `done` confirma la respuesta.
@@ -62,7 +64,6 @@ lo indica en la respuesta. Cada petición es independiente y utiliza `TOP_K` fra
 
 Errores: `422` entrada inválida; `503` configuración, documento/índice no disponible,
 conexión o cuota; `502` rechazo o respuesta inválida del proveedor; `504` tiempo agotado.
-Tras cambiar documento o parámetros del índice, reconstruirlo antes de consultar.
 
 ### Conversaciones
 
@@ -103,7 +104,14 @@ uv run python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
 uv run python -m pytest -q
 ```
 
-Las pruebas locales no llaman al proveedor. Para incluir las de Gemini y Open-Meteo (consumen cuota):
+Para probar el formato y el buffer del chat con Node.js:
+
+```bash
+node --test tests/*.test.mjs
+```
+
+Las pruebas locales no llaman al proveedor. Para incluir las de Gemini y Open-Meteo,
+configura la clave y crea antes el índice. Estas pruebas consumen cuota:
 
 ```bash
 RUN_GEMINI_TESTS=1 uv run python -m pytest -q
