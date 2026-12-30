@@ -336,3 +336,22 @@ def test_chat_and_pdf(client):
     response = client.get("/guide", headers={"Range": "bytes=0-4"})
     assert response.status_code == 206
     assert response.content == b"%PDF-"
+
+
+@pytest.mark.parametrize('enhanced', [True, False])
+def test_response_format_selection(client, monkeypatch, enhanced):
+    seen = []
+    def answer(*args, **kwargs):
+        seen.append(kwargs)
+        return main.RagResponse(answer='Respuesta', evidence_sufficient=False, sources=[])
+    monkeypatch.setattr(main, 'answer_question', answer)
+    uid = client.post('/conversations').json()['conversation_id']
+    for path in ['/rag', f'/conversations/{uid}/messages']:
+        response = client.post(path, json={'question':'Teide', 'enhanced_format':enhanced})
+        assert response.status_code == 200
+    for kwargs in seen:
+        if enhanced:
+            assert main.RESPONSE_FORMAT_PROMPT in kwargs['final_instructions']
+        else:
+            assert kwargs['final_instructions'] == main.PLAIN_RESPONSE_PROMPT
+        assert main.RESPONSE_FORMAT_PROMPT not in kwargs['assistant_instructions']

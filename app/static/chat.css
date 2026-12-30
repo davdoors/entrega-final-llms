@@ -30,3 +30,16 @@ article a {display:inline-block; margin:12px 8px 0 0; padding:5px 10px; backgrou
 @media (prefers-reduced-motion: no-preference) {
   .writing::after {content:""; display:inline-block; width:3px; height:1em; margin-left:3px; vertical-align:-.12em; background:#20716a; border-radius:2px}
 }
+
+/* Formato de respuestas, sin alterar los mensajes del usuario. */
+article:not(.question) {white-space:normal}
+article p {color:inherit; margin:0 0 .75em}
+article p:last-child {margin-bottom:0}
+article strong {font:inherit; font-weight:700; letter-spacing:normal}
+article ul,article ol {margin:.4em 0 .8em; padding-left:1.5em}
+article li {margin:.35em 0}
+
+.format-option {display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:4px 8px 8px; font-size:14px}
+.format-option input {accent-color:#11545c; width:17px; height:17px}
+.format-option span {color:#496569}
+article.plain-answer {white-space:pre-wrap}

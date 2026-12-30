@@ -106,3 +106,14 @@ En el gráfico resumo los resultados con cinco indicadores. El acierto entre los
 Para evaluar la búsqueda documental, preparo ocho preguntas y fijo las páginas esperadas y el contenido mínimo antes de consultar al modelo. Ejecuto cada pregunta de forma independiente, sin historial, y mantengo la configuración actual de cuatro fragmentos por búsqueda. Después reviso manualmente si las páginas recuperadas contienen la información necesaria, si las citas respaldan la respuesta y si esta responde de forma completa sin añadir afirmaciones sin respaldo.
 
 Los resultados me permiten distinguir la calidad de la recuperación de la calidad de la respuesta. En esta muestra, el buscador encuentra todas las páginas esperadas y las citas tienen respaldo documental. Sin embargo, citar una fuente adecuada no garantiza conservar todos sus matices ni incluir toda la información solicitada. Por ello, considero satisfactorias seis de las ocho respuestas y mantengo señaladas las dos limitaciones de la tabla. Con estos resultados no encuentro motivos suficientes para cambiar la fragmentación. La muestra es pequeña y seleccionada manualmente, por lo que no permite estimar la fiabilidad general del asistente ni comprobar la actualidad de la guía.
+
+
+## Mejora adicional de la presentación de las respuestas
+
+Después de probar la aplicación, decido mejorar la presentación del texto para facilitar la lectura. Incorporo una opción de formato mejorado con párrafos breves, listas, negritas y emojis puntuales. También separo los datos meteorológicos en líneas diferentes.
+
+Para conseguirlo, añado instrucciones de presentación al prompt de la respuesta final y adapto el chat para mostrar ese formato durante el streaming. Utilizo un conjunto limitado de Markdown y escapo el HTML recibido antes de mostrarlo.
+
+Al probar esta presentación, percibo una mayor espera antes de que aparezca la respuesta. Añado un checkbox para alternar entre el formato mejorado y el texto sencillo, aunque no he realizado una comparación controlada que permita afirmar que el segundo sea siempre más rápido. Los tiempos registrados muestran que parte de la espera corresponde a las consultas previas al modelo.
+
+Mantengo ambas opciones en la entrega y dejo una optimización más profunda del tiempo de respuesta para continuar el proyecto en mi tiempo libre, fuera del alcance de este trabajo.

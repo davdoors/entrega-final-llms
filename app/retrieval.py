@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from app.timing import stage
 from dataclasses import dataclass
 from math import isfinite
 
@@ -55,7 +56,8 @@ class VectorIndex:
 
         if top_k < 1:
             raise ValueError("top_k must be positive.")
-        question_embedding = self._embed([question])[0]
+        with stage("embedding"):
+            question_embedding = self._embed([question])[0]
         results = [
             SearchResult(
                 chunk=chunk,

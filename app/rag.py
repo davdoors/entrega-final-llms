@@ -1,5 +1,7 @@
 from collections.abc import Sequence
 
+from app.timing import timed_query, stage, first_text_emitter
+
 from openai import OpenAI
 
 from app.tools import Tool, request_tools
@@ -46,6 +48,7 @@ def generate_grounded_answer(
     *,
     history: Sequence[ConversationMessage] = (),
     assistant_instructions: str = "",
+    final_instructions: str = "",
     tool: Tool | None = None,
     emit=None,
     settings: Settings | None = None,
@@ -76,7 +79,13 @@ def generate_grounded_answer(
         ]
         if emit:
             emit("status", "Comprobando si hace falta consultar el tiempo…")
-        outputs = request_tools(client, settings, messages, tool) if tool else []
+        if tool:
+            with stage("tool_decision_and_execution"):
+                outputs = request_tools(client, settings, messages, tool)
+        else:
+            outputs = []
+        # La presentación se añade únicamente después de decidir y ejecutar herramientas.
+        messages[0] = {**messages[0], "content": messages[0]["content"] + "\n" + final_instructions}
         options = dict(
             model=settings.llm_model,
             temperature=settings.temperature,
@@ -88,9 +97,11 @@ def generate_grounded_answer(
 
         if emit:
             emit("status", "Redactando la respuesta…")
-            message = stream_message(client, options, emit)
+            with stage("generation"):
+                message = stream_message(client, options, emit)
         else:
-            message = client.beta.chat.completions.parse(**options).choices[0].message
+            with stage("generation"):
+                message = client.beta.chat.completions.parse(**options).choices[0].message
 
     if message.refusal:
         raise ValueError("The model refused to answer.")
@@ -122,6 +133,7 @@ Devuelve únicamente la consulta en español.
 """
 
 
+@timed_query
 def answer_question(
     question: str,
     index: VectorIndex,
@@ -129,23 +141,28 @@ def answer_question(
     *,
     history: Sequence[ConversationMessage] = (),
     assistant_instructions: str = "",
+    final_instructions: str = "",
     tool: Tool | None = None,
     emit=None,
     settings: Settings | None = None,
 ) -> RagResponse:
+    if emit:
+        emit = first_text_emitter(emit)
     query = question
     if history:
         transcript = "\n".join(f"{m.role}: {m.content}" for m in history)
-        query = generate_response(
-            f"Historial:\n{transcript}\nPregunta actual:\n{question}",
-            system_prompt=REWRITE_PROMPT,
-            settings=settings,
-        )
+        with stage("rewrite"):
+            query = generate_response(
+                f"Historial:\n{transcript}\nPregunta actual:\n{question}",
+                system_prompt=REWRITE_PROMPT,
+                settings=settings,
+            )
     if emit:
         emit("status", "Buscando en la guía…")
-    results = index.search(query, top_k=top_k)
+    with stage("retrieval"):
+        results = index.search(query, top_k=top_k)
     answer = generate_grounded_answer(
-        question, results, history=history, tool=tool, emit=emit, assistant_instructions=assistant_instructions, settings=settings,
+        question, results, history=history, tool=tool, emit=emit, assistant_instructions=assistant_instructions, final_instructions=final_instructions, settings=settings,
     )
 
     sources = [

@@ -1,4 +1,6 @@
 """Una ronda de llamadas opcionales antes de redactar la respuesta."""
+from app.timing import stage
+
 import json
 import logging
 from collections.abc import Callable
@@ -22,17 +24,28 @@ class Tool:
 
 def request_tools(client: OpenAI, settings: Settings, messages: list, tool: Tool) -> list[dict]:
     """Añade al turno temporal la decisión del modelo y un resultado por ID."""
-    decision = client.chat.completions.create(
-        model=settings.llm_model,
-        messages=messages,
-        temperature=settings.temperature,
-        top_p=settings.top_p,
-        max_tokens=settings.max_tokens,
-        tools=[{"type": "function", "function": {
-            "name": tool.name, "description": tool.description, "parameters": tool.parameters,
-        }}],
-        tool_choice="auto",
-    ).choices[0].message
+    # Copia temporal: estas instrucciones no deben alcanzar la respuesta final.
+    decision_messages = [
+        {**messages[0], "content": messages[0]["content"] + "\n"
+         "En esta llamada solo decides si debes invocar herramientas. "
+         "Si corresponde, solicita las llamadas con sus argumentos. "
+         "No redactes la respuesta al usuario ni resumas la evidencia. "
+         "Si no necesitas herramientas o faltan datos para invocarlas, "
+         "devuelve únicamente SIN_HERRAMIENTA; la respuesta se redactará después."},
+        *messages[1:],
+    ]
+    with stage("tool_decision"):
+        decision = client.chat.completions.create(
+            model=settings.llm_model,
+            messages=decision_messages,
+            temperature=settings.temperature,
+            top_p=settings.top_p,
+            max_tokens=settings.max_tokens,
+            tools=[{"type": "function", "function": {
+                "name": tool.name, "description": tool.description, "parameters": tool.parameters,
+            }}],
+            tool_choice="auto",
+        ).choices[0].message
     calls = decision.tool_calls or []
     if not calls:
         return []
@@ -49,7 +62,8 @@ def request_tools(client: OpenAI, settings: Settings, messages: list, tool: Tool
     for i, call in enumerate(calls, 1):
         logger.info("tool=%s attempt=%d id=%s", tool.name, i, call.id)
         if call.type == "function" and call.function.name == tool.name:
-            result = tool.execute(call.function.arguments)
+            with stage("tool_execution"):
+                result = tool.execute(call.function.arguments)
         else:
             result = {"error": "Herramienta desconocida."}
         logger.info("tool=%s id=%s result=%s", tool.name, call.id, result)

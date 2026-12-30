@@ -13,7 +13,8 @@ from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAIEr
 from app.config import Settings
 from app.conversations import Conversation, conversation_store
 from app.index_store import IndexStoreError, load_index
-from app.prompts import TOURISM_SYSTEM_PROMPT, WEATHER_PROMPT
+from app.prompts import TOURISM_SYSTEM_PROMPT, WEATHER_PROMPT, RESPONSE_FORMAT_PROMPT, WEATHER_FORMAT_PROMPT, PLAIN_RESPONSE_PROMPT
+from app.timing import timed_query, stage
 from app.weather import weather_tool
 from app.rag import answer_question
 from app.retrieval import VectorIndex
@@ -64,6 +65,8 @@ def respond(
         return answer_question(
             request.question, index, top_k=settings.top_k, history=history,
             assistant_instructions=TOURISM_SYSTEM_PROMPT + (WEATHER_PROMPT if conversational else ""),
+            final_instructions=(RESPONSE_FORMAT_PROMPT + (WEATHER_FORMAT_PROMPT if conversational else "")
+                                if request.enhanced_format else PLAIN_RESPONSE_PROMPT),
             tool=weather_tool() if conversational else None, settings=settings, emit=emit,
         )
     except APITimeoutError:
@@ -106,12 +109,14 @@ def ask_conversation(
     return run_turn(request, conversation, settings, index)
 
 
+@timed_query
 def run_turn(request, conversation, settings, index, emit=None):
     with conversation.lock:
         if emit:
             emit("status", "Preparando la consulta…")
         try:
-            history = conversation.context(settings.history_max_tokens)
+            with stage("history"):
+                history = conversation.context(settings.history_max_tokens)
         except TokenizerUnavailable:
             raise HTTPException(503, "No se pudo cargar el vocabulario de tiktoken.") from None
         response = respond(request, settings, index, history, conversational=True, emit=emit)

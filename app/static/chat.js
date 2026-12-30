@@ -1,6 +1,8 @@
+import {formatAnswer} from "./answer-format.js";
 import {textBuffer} from "./text-buffer.js";
 
 const select = selector => document.querySelector(selector);
+const formatOption = select("#enhanced-format");
 const form = select("form"), input = select("textarea"), status = select("#status");
 const reset = select("#reset"), send = select("#send"), main = select("main");
 let id, controller, showAll;
@@ -37,8 +39,9 @@ function bubble(text, style = "") {
   return item;
 }
 
-function finish(item, result) {
-  item.textContent = result.answer;
+function finish(item, result, enhanced) {
+  if (enhanced) item.innerHTML = formatAnswer(result.answer);
+  else item.textContent = result.answer;
   const pages = new Set(result.sources.map(source => source.page));
   if (pages.size) item.append(document.createElement("br"));
   for (const page of pages) {
@@ -54,6 +57,8 @@ function finish(item, result) {
 
 async function ask(question) {
   if (!question || controller) return;
+  const enhanced = formatOption.checked;
+  formatOption.disabled = true;
   controller = new AbortController();
   const {signal} = controller;
   reset.disabled = input.disabled = true;
@@ -61,13 +66,14 @@ async function ask(question) {
   select("section").hidden = true;
   input.value = "";
   bubble(question, "question");
-  const reply = bubble("");
+  const reply = bubble("", enhanced ? "" : "plain-answer");
   const nearBottom = () => main.scrollHeight - main.clientHeight - main.scrollTop < 80;
-  const text = document.createTextNode("");
-  reply.append(text);
+  let shown = "";
   const buffer = textBuffer(part => {
     const follow = nearBottom();
-    text.appendData(part);
+    shown += part;
+    if (enhanced) reply.innerHTML = formatAnswer(shown);
+    else reply.textContent = shown;
     if (follow) main.scrollTop = main.scrollHeight;
   });
   status.textContent = "Conectando…";
@@ -78,7 +84,7 @@ async function ask(question) {
     }
     const response = await request('/conversations/' + id + '/messages/stream', {
       method:"POST", signal, headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({question})
+      body:JSON.stringify({question, enhanced_format: enhanced})
     });
     for await (const {type, data} of readEvents(response.body)) {
       if (type === "error") throw Error(data);
@@ -95,7 +101,7 @@ async function ask(question) {
         status.textContent = "Respuesta validada";
         await buffer.complete();
         const follow = nearBottom();
-        finish(reply, data);
+        finish(reply, data, enhanced);
         if (follow) main.scrollTop = main.scrollHeight;
         return;
       }
@@ -111,7 +117,7 @@ async function ask(question) {
     reply.classList.remove("writing");
     showAll = null;
     controller = null;
-    reset.disabled = input.disabled = false;
+    reset.disabled = input.disabled = formatOption.disabled = false;
     send.textContent = "Enviar ↑";
     input.focus();
   }

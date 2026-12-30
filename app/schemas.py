@@ -15,6 +15,7 @@ class ConversationMessage(BaseModel, frozen=True):
 
 class RagRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
+    enhanced_format: bool = True
 
 
     @field_validator("question")
