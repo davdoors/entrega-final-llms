@@ -247,3 +247,92 @@ def test_conversation_tool_evidence(client, monkeypatch, output, ids, status, su
     if status == 200:
         assert response.json()["evidence_sufficient"] is sufficient
         assert [s["chunk_id"] for s in response.json()["sources"]] == ids
+
+
+@pytest.mark.parametrize("ending", ["ok", "citation", "cut", "network"])
+def test_stream_contract(client, monkeypatch, ending):
+    import json
+    from openai import OpenAI
+
+    def chunks():
+        parts = ['{"answer":"Vis', 'ita el Teide.\\n', 'Guía","evidence_sufficient":true,',
+                 '"cited_chunk_ids":[9]}' if ending == "citation" else '"cited_chunk_ids":[1]}']
+        for part in parts:
+            choice = {"index": 0, "delta": {"content": part}, "finish_reason": None}
+            yield ("data: " + json.dumps({"object": "chat.completion.chunk", "choices": [choice]}) + "\n\n").encode()
+            if ending == "network":
+                raise RuntimeError("private")
+        if ending != "cut":
+            yield b'data: {"object":"chat.completion.chunk","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}\n\n'
+        yield b"data: [DONE]\n\n"
+
+    def mock(request):
+        assert json.loads(request.content)["stream"]
+        return httpx.Response(200, headers={"content-type": "text/event-stream"}, content=chunks())
+
+    monkeypatch.setattr(rag, "request_tools", lambda *args: [])
+    monkeypatch.setattr(rag, "OpenAI", lambda **kwargs: OpenAI(
+        **kwargs, http_client=httpx.Client(transport=httpx.MockTransport(mock))))
+    cid = client.post("/conversations").json()["conversation_id"]
+    result = client.post(f"/conversations/{cid}/messages/stream", json={"question": "¿Qué veo?"})
+    events = [json.loads(line) for line in result.iter_lines()]
+    assert [e["data"] for e in events if e["type"] == "delta"][0] == "Vis"
+    history = main.conversation_store.get_history(UUID(cid))
+    if ending == "ok":
+        assert events[-1]["type"] == "done"
+        assert events[-1]["data"]["sources"][0]["page"] == 15
+        assert history[1].content == "Visita el Teide.\nGuía"
+    else:
+        assert events[-1]["type"] == "error"
+        assert "private" not in result.text
+        assert not history
+
+
+def test_disconnect_during_generation(monkeypatch):
+    from app import token_counter
+    import asyncio
+    from threading import Event
+
+    from app.conversations import Conversation
+    from app.schemas import RagRequest, RagResponse
+    from app.streaming import events
+
+    conversation = Conversation()
+    conversation.add_turn("Antes", "Completo")
+    previous = conversation.history.copy()
+    release = Event()
+    finished = Event()
+
+    def generate(*args, emit, **kwargs):
+        emit("delta", "Provisional")
+        assert release.wait(5)
+        return RagResponse(answer="Final", evidence_sufficient=False, sources=[])
+
+    def run(emit):
+        try:
+            return main.run_turn(RagRequest(question="Nueva"), conversation,
+                                 Settings(_env_file=None), None, emit)
+        finally:
+            finished.set()
+
+    async def disconnect():
+        stream = events(run)
+        async for line in stream:
+            if "Provisional" in line:
+                break
+        await stream.aclose()
+        release.set()
+        assert await asyncio.to_thread(finished.wait, 5)
+
+    monkeypatch.setattr(token_counter, "_encoding", lambda: SimpleNamespace(encode_ordinary=str.split))
+    monkeypatch.setattr(main, "respond", generate)
+    asyncio.run(disconnect())
+    assert conversation.history == previous
+
+
+def test_chat_and_pdf(client):
+    assert "chat.js" in client.get("/").text
+    assert client.get("/static/chat.js").is_success
+    response = client.get("/guide", headers={"Range": "bytes=0-4"})
+    assert response.status_code == 206
+    assert response.content == b"%PDF-"

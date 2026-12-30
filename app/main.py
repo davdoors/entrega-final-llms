@@ -2,6 +2,11 @@
 
 from uuid import UUID
 
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from app.streaming import events
+from app.config import PROJECT_ROOT
+
 from fastapi import Depends, FastAPI, HTTPException
 from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAIError
 
@@ -53,13 +58,13 @@ def ask_document(
 
 def respond(
     request: RagRequest, settings: Settings, index: VectorIndex,
-    history: list[ConversationMessage], *, conversational: bool = False,
+    history: list[ConversationMessage], *, conversational: bool = False, emit=None,
 ) -> RagResponse:
     try:
         return answer_question(
             request.question, index, top_k=settings.top_k, history=history,
             assistant_instructions=TOURISM_SYSTEM_PROMPT + (WEATHER_PROMPT if conversational else ""),
-            tool=weather_tool() if conversational else None, settings=settings,
+            tool=weather_tool() if conversational else None, settings=settings, emit=emit,
         )
     except APITimeoutError:
         raise HTTPException(504, "El proveedor ha tardado demasiado. Inténtalo de nuevo.") from None
@@ -98,11 +103,49 @@ def ask_conversation(
     index: VectorIndex = Depends(get_index),
 ) -> RagResponse:
     """Guarda el turno completo solo después de validar la respuesta."""
+    return run_turn(request, conversation, settings, index)
+
+
+def run_turn(request, conversation, settings, index, emit=None):
     with conversation.lock:
+        if emit:
+            emit("status", "Preparando la consulta…")
         try:
             history = conversation.context(settings.history_max_tokens)
         except TokenizerUnavailable:
             raise HTTPException(503, "No se pudo cargar el vocabulario de tiktoken.") from None
-        response = respond(request, settings, index, history, conversational=True)
+        response = respond(request, settings, index, history, conversational=True, emit=emit)
+        if emit:
+            emit("status", "Finalizando…")
         conversation.add_turn(request.question, response.answer)
         return response
+
+
+STATIC = PROJECT_ROOT / "app" / "static"
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def chat():
+    return FileResponse(STATIC / "index.html")
+
+
+@app.get("/guide")
+def guide(settings: Settings = Depends(get_settings)):
+    if not settings.document_path.is_file():
+        raise HTTPException(404, "Guía no disponible.")
+    return FileResponse(settings.document_path, media_type="application/pdf")
+
+
+@app.post("/conversations/{conversation_id}/messages/stream")
+async def stream_conversation(
+    request: RagRequest,
+    conversation: Conversation = Depends(get_conversation),
+    settings: Settings = Depends(get_settings),
+    index: VectorIndex = Depends(get_index),
+):
+    return StreamingResponse(
+        events(lambda emit: run_turn(request, conversation, settings, index, emit)),
+        media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )

@@ -34,14 +34,20 @@ Si cambia el documento o la configuración, o el índice está dañado, reconstr
 uv run python -m app.index_cli build --rebuild
 ```
 
-## API
+## Chat y API
 
 ```bash
 uv run uvicorn app.main:app --reload
 ```
 
-[Swagger](http://127.0.0.1:8000/docs) · [Health](http://127.0.0.1:8000/health).
-La API puede arrancar sin clave; `/rag` requiere clave e índice compatible.
+[Abrir el chat](http://127.0.0.1:8000/) · [Swagger](http://127.0.0.1:8000/docs) · [Health](http://127.0.0.1:8000/health).
+El chat crea la conversación al preguntar. Pulsa Intro para enviar o Mayús+Intro para
+cambiar de línea. Detener descarta el borrador. Una vez validada la respuesta,
+Ver todo muestra el texto pendiente. Reiniciar borra el historial.
+Abre las páginas citadas desde la respuesta. Al recargar empiezas otra conversación.
+
+`POST /conversations/UUID/messages/stream` acepta la misma pregunta y devuelve
+eventos JSON por línea (`status`, `delta`, `done` o `error`). Solo `done` confirma la respuesta.
 
 ```bash
 curl -X POST http://127.0.0.1:8000/rag \

@@ -37,3 +37,29 @@ def generate_response(
         raise ValueError("The model returned an empty response.")
 
     return response_text.strip()
+
+
+def stream_message(client, options, emit):
+    """El SDK conserva la respuesta completa y valida el esquema al finalizar."""
+    from pydantic_core import from_json
+
+    shown = ""
+    with client.beta.chat.completions.stream(**options) as stream:
+        for event in stream:
+            if event.type != "content.delta":
+                continue
+            try:
+                partial = from_json(event.snapshot, allow_partial="trailing-strings")
+            except ValueError:
+                # Un escape Unicode puede quedar partido entre dos lotes.
+                continue
+            answer = partial.get("answer") if isinstance(partial, dict) else None
+            if isinstance(answer, str) and len(answer) > len(shown):
+                if not answer.startswith(shown):
+                    raise ValueError("Inconsistent partial answer")
+                emit("delta", answer[len(shown):])
+                shown = answer
+        choice = stream.get_final_completion().choices[0]
+        if choice.finish_reason != "stop":
+            raise ValueError("Incomplete completion")
+        return choice.message

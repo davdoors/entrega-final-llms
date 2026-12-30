@@ -45,3 +45,27 @@ Compruebo los datos recibidos y añado al contexto un mensaje con el rol `tool` 
 Por último, vuelvo a llamar a Gemini para que genere la respuesta utilizando tanto los fragmentos recuperados de la guía como los resultados de la herramienta. Mantengo las citas del PDF para la información turística e identifico Open-Meteo como fuente de la previsión. Compruebo las citas y guardo en el historial únicamente la pregunta original y la respuesta final.
 
 ![Cómo se integra la consulta meteorológica con el RAG y la conversación](./images/weather.png)
+
+## Conversar desde el navegador
+
+Hasta ahora, para interactuar con el asistente, necesito realizar peticiones a la API a través de Swagger o directamente desde Python. Además, para mantener el hilo de la conversación, tengo que gestionar manualmente el identificador de cada conversación.
+
+Para facilitar el uso de la aplicación, he desarrollado una interfaz de usuario (*frontend*) utilizando HTML, CSS y JavaScript. Por simplicidad, utilizo el propio FastAPI para servir la página web, evitando así tener que instalar otros frameworks o levantar un servidor adicional.
+
+He diseñado una interfaz sencilla en forma de chat, con un campo de texto para escribir las preguntas, un botón para enviarlas, otro para reiniciar la conversación y una zona donde se muestra el historial de mensajes. También he incluido algunos ejemplos de preguntas para orientar al usuario.
+
+Cuando el asistente utiliza información de la guía, adjunto a la respuesta las páginas del PDF que ha utilizado como fuente. Al hacer clic sobre ellas, se abre el documento directamente en la página correspondiente, permitiendo al usuario contrastar la información recibida.
+
+En el siguiente esquema muestro cómo se comunican el *frontend* y el *backend* a través de los endpoints de FastAPI.
+
+![Conexión entre el frontend y el backend](./images/chat_endpoints.png)
+
+Para mejorar la experiencia de usuario, he decidido implementar el chat en modo *streaming*. De esta forma, el usuario puede empezar a leer la respuesta mientras Gemini continúa generándola, reduciendo así la sensación de espera.
+
+Una de las dificultades que me he encontrado es que Gemini me devuelve una respuesta estructurada en formato JSON. Mientras el modelo está generando la respuesta, recibo un JSON incompleto. Para resolverlo, utilizo Pydantic para interpretar parcialmente el JSON que voy recibiendo y extraer únicamente el texto que quiero mostrar al usuario.
+
+Al probar la aplicación, he observado que Gemini devuelve fragmentos de texto bastante grandes y muy seguidos, por lo que la respuesta aparece prácticamente de golpe. Para conseguir una escritura más fluida, utilizo en el *frontend* un *buffer* adaptativo que ajusta la velocidad de escritura en función de la cantidad de texto pendiente de mostrar. Una vez recibida la respuesta completa, compruebo su estructura con Pydantic y valido las citas antes de guardar el turno en el historial.
+
+En el siguiente esquema muestro cómo se procesa la respuesta desde que Gemini comienza a generarla hasta que aparece en el chat.
+
+![Funcionamiento del streaming y el buffer adaptativo](./images/streaming_paso_a_paso.png)

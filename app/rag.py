@@ -4,7 +4,7 @@ from openai import OpenAI
 
 from app.tools import Tool, request_tools
 from app.config import Settings
-from app.llm import generate_response
+from app.llm import generate_response, stream_message
 from app.retrieval import VectorIndex, SearchResult
 from app.schemas import ConversationMessage, RagAnswer, RagResponse, RagSource
 
@@ -47,6 +47,7 @@ def generate_grounded_answer(
     history: Sequence[ConversationMessage] = (),
     assistant_instructions: str = "",
     tool: Tool | None = None,
+    emit=None,
     settings: Settings | None = None,
 ) -> RagAnswer:
     if not results:
@@ -73,8 +74,10 @@ def generate_grounded_answer(
             *(message.model_dump() for message in history),
             {"role": "user", "content": f"QUESTION:\n{question}\n\nEVIDENCE:\n{evidence_context}"},
         ]
+        if emit:
+            emit("status", "Comprobando si hace falta consultar el tiempo…")
         outputs = request_tools(client, settings, messages, tool) if tool else []
-        completion = client.beta.chat.completions.parse(
+        options = dict(
             model=settings.llm_model,
             temperature=settings.temperature,
             top_p=settings.top_p,
@@ -83,7 +86,11 @@ def generate_grounded_answer(
             response_format=RagAnswer,
         )
 
-    message = completion.choices[0].message
+        if emit:
+            emit("status", "Redactando la respuesta…")
+            message = stream_message(client, options, emit)
+        else:
+            message = client.beta.chat.completions.parse(**options).choices[0].message
 
     if message.refusal:
         raise ValueError("The model refused to answer.")
@@ -123,6 +130,7 @@ def answer_question(
     history: Sequence[ConversationMessage] = (),
     assistant_instructions: str = "",
     tool: Tool | None = None,
+    emit=None,
     settings: Settings | None = None,
 ) -> RagResponse:
     query = question
@@ -133,9 +141,11 @@ def answer_question(
             system_prompt=REWRITE_PROMPT,
             settings=settings,
         )
+    if emit:
+        emit("status", "Buscando en la guía…")
     results = index.search(query, top_k=top_k)
     answer = generate_grounded_answer(
-        question, results, history=history, tool=tool, assistant_instructions=assistant_instructions, settings=settings,
+        question, results, history=history, tool=tool, emit=emit, assistant_instructions=assistant_instructions, settings=settings,
     )
 
     sources = [
